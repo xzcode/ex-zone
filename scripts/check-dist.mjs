@@ -9,3 +9,8 @@ for(const page of pages){
   assert(html.includes('/ui/style.css'),file);
 }
 console.log('Verified '+pages.length+' static HTML routes in dist.');
+
+const index=JSON.parse(await readFile('dist/pagefind/pagefind-entry.json','utf8'));
+assert(index.languages && Object.keys(index.languages).length >= 3, 'Expected three locale search indexes');
+await readFile('dist/pagefind/pagefind.js');
+console.log('Pagefind indexes:', Object.keys(index.languages).join(', '));
