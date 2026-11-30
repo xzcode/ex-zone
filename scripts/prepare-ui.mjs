@@ -36,11 +36,25 @@ for (const p of extra) {
   assert.equal(sha(png),p.asset.sha256,p.id+' brand source checksum mismatch');
   await save('public/ui/assets/'+p.id+'.png',png);
 }
+const evidence=JSON.parse(await read('data/product-evidence.json'));
+assert.deepEqual(Object.keys(evidence).sort(), [...ids].sort());
+for(const [id,row] of Object.entries(evidence)){
+  assert(/^[0-9a-f]{40}$/.test(row.license.ref));
+  assert(row.license.url.startsWith('https://github.com/xzcode/'+id+'/blob/'+row.license.ref+'/'));
+  if(row.screenshot){
+    const shot=row.screenshot;
+    assert.equal(shot.file,'/screenshots/'+id+'.png');
+    assert.equal(sha(await readFile(resolve(root,'public'+shot.file))),shot.sha256,'Screenshot checksum: '+id);
+    assert(Number.isInteger(shot.width)&&Number.isInteger(shot.height)&&shot.width>0&&shot.height>0);
+    assert(shot.source.startsWith('https://github.com/xzcode/'+id+'/blob/'));
+    assert.equal(shot.currentRelease,false);
+  }
+}
 await save('public/ui/style.css', css);
 await save('public/ui/traditional.js', trad);
 const replace = (s, from, to) => { assert(s.includes(from), `Migration anchor missing: ${from.slice(0,80)}`); return s.replace(from,to); };
 const routeHelpers = `function routePath(r,p,l){const prefix=l==='en'?'':'/'+l.toLowerCase();let tail=r==='home'?'':r==='product'?'products/'+p:r==='versions'?'products/'+p+'/versions':r+(p&&['downloads','docs'].includes(r)?'/'+p:'');return prefix+'/'+(tail?tail+'/':'')}
-function rewriteLinks(html){return html.replace(/href="\\#(home|products|product|downloads|versions|docs|changelog|developers|about|preferences)(?:\\/([a-z0-9-]+))?"/g,(_m,r,p)=>'href="'+routePath(r,p,lang)+'"')}
+function rewriteLinks(html){return html.replace(/href="\\#(home|products|product|downloads|versions|docs|changelog|developers|about|preferences|privacy|licenses|terms)(?:\\/([a-z0-9-]+))?"/g,(_m,r,p)=>'href="'+routePath(r,p,lang)+'"')}
 `;
 const releaseSnapshot=JSON.parse(await read('data/releases.json'));
 assert.equal(releaseSnapshot.schema,1);
@@ -97,8 +111,19 @@ runtime = replace(runtime,"No verified installer for this platform in the previe
 runtime = replace(runtime,"当前预览没有该平台已核对的安装包。","当前版本没有该平台已核对的安装包。");
 runtime = replace(runtime,"platform='All';showPre=false;category='all';query='';render();","platform='All';showPre=route==='versions'&&!latest[id];category='all';query='';render();");
 
+// M5 factual content and policy routes.
+const oldMockStart=runtime.indexOf('function mockup(p){');
+const oldMockEnd=runtime.indexOf('function detail(){',oldMockStart);
+assert(oldMockStart>=0&&oldMockEnd>oldMockStart);
+runtime=runtime.slice(0,oldMockStart)+'const productEvidence='+JSON.stringify(evidence)+';\n'+await read('scripts/runtime-evidence.js')+'\n'+runtime.slice(oldMockEnd);
+runtime=replace(runtime,"<p>${t(p.long,p.longzh)}</p>","<p>${t(p.long,p.longzh)}</p>${licenseInfo(p)}");
+runtime=replace(runtime,"<p>${t('See the individual repository for the applicable license terms.','适用许可证以各项目仓库为准。')}</p>","${licenseInfo(p)}");
+runtime=replace(runtime,"The product artwork is from the locked brand asset kit. Actual screenshots, detailed feature lists and verified compatibility are to be added before launch.","The product icon uses the locked EX Brand. Interface captures, when present, are historical evidence and may not reflect the latest release. Check the official release and documentation for current compatibility.");
+runtime=replace(runtime,"产品图标来自锁定品牌素材包。正式上线前补齐真实截图、详细功能清单及已验证的兼容信息。","产品图标采用锁定的 EX 品牌资源。已展示的界面截图为历史验收记录，不一定代表最新版本；当前兼容性请查看官方发布与文档。");
+runtime=replace(runtime,"<a href=\"#preferences\">${t('Appearance & language','外观与语言')}</a><a href=\"${GH}ex-zone\"","<a href=\"#preferences\">${t('Appearance & language','外观与语言')}</a><a href=\"#privacy\">${t('Privacy','隐私信息')}</a><a href=\"#licenses\">${t('Licenses','许可证')}</a><a href=\"#terms\">${t('Usage notice','使用说明')}</a><a href=\"${GH}ex-zone\"");
+runtime=replace(runtime,"const views={home,products:catalog,product:detail,downloads:download,versions,docs,changelog,developers,about,preferences};","const views={home,products:catalog,product:detail,downloads:download,versions,docs,changelog,developers,about,preferences,privacy,licenses,terms};");
 await save('public/ui/runtime.js', runtime);
-const common = ['home','products','downloads','docs','changelog','developers','about','preferences'].map(route=>({route,product:'db-ex',suffix:route==='home'?'':route}));
+const common = ['home','products','downloads','docs','changelog','developers','about','preferences','privacy','licenses','terms'].map(route=>({route,product:'db-ex',suffix:route==='home'?'':route}));
 const details = ids.flatMap(product=>[{route:'product',product,suffix:'products/'+product},{route:'versions',product,suffix:'products/'+product+'/versions'},{route:'downloads',product,suffix:'downloads/'+product},{route:'docs',product,suffix:'docs/'+product}]);
 const all = [];
 for (const lang of ['en','zh-CN','zh-TW']) for(const page of [...common,...details]) {
@@ -108,7 +133,7 @@ for (const lang of ['en','zh-CN','zh-TW']) for(const page of [...common,...detai
   const ctx = vm.createContext({window:win,document:{documentElement:html,getElementById:()=>appNode,addEventListener(){}},localStorage:{getItem:()=>null,setItem(){}},matchMedia:()=>({matches:true,addEventListener(){}})});
   vm.runInContext(trad,ctx,{timeout:1000}); vm.runInContext(runtime,ctx,{timeout:1000});
   assert(appNode.innerHTML.includes('<main id="main"'), path);
-  assert(!/href="#(?:home|products|product|downloads|versions|docs|changelog|developers|about|preferences)(?:\/|\")/.test(appNode.innerHTML),path);
+  assert(!/href="#(?:home|products|product|downloads|versions|docs|changelog|developers|about|preferences|privacy|licenses|terms)(?:\/|\")/.test(appNode.innerHTML),path);
   all.push({path,lang,route:page.route,product:page.product,markup:appNode.innerHTML});
 }
 const paths = new Set(all.map(p=>'/'+(p.path?p.path+'/':'')));

@@ -1,15 +1,11 @@
 ---
 import pages from '../generated/pages.json';
+import {metadata,canonical} from '../../scripts/site-meta.mjs';
 export function getStaticPaths() {
   return pages.map((page) => ({ params: { path: page.path || undefined }, props: { page } }));
 }
 const { page } = Astro.props;
-const titles: Record<string, string> = {
-  home:'EX Zone — Software ecosystem', products:'Products — EX Zone', product:'Product — EX Zone', downloads:'Downloads — EX Zone',
-  versions:'Version history — EX Zone', docs:'Documentation — EX Zone', changelog:'Changelog — EX Zone', developers:'Developers — EX Zone',
-  about:'About — EX Zone', preferences:'Preferences — EX Zone'
-};
-const title = ['product','versions','docs','downloads'].includes(page.route) ? page.product.replace(/-ex$/, ' EX').replace(/^[a-z]/, c => c.toUpperCase()) + ' · ' + titles[page.route] : titles[page.route];
+const meta=metadata(page);
 ---
 <!doctype html>
 <html lang={page.lang} data-theme="black" data-route={page.route} data-product={page.product}>
@@ -18,15 +14,21 @@ const title = ['product','versions','docs','downloads'].includes(page.route) ? p
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="color-scheme" content="dark light"/>
 <meta name="robots" content="noindex,nofollow"/>
-<title>{title}</title>
+<title>{meta.title}</title>
+<meta name="description" content={meta.description}/>
+<link rel="canonical" href={meta.url}/>
+{meta.alternates.map(a=><link rel="alternate" hreflang={a.lang} href={a.url}/>)}
+<link rel="alternate" hreflang="x-default" href={canonical(page.path,'en')}/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="EX Zone"/>
+<meta property="og:title" content={meta.title}/>
+<meta property="og:description" content={meta.description}/>
+<meta property="og:url" content={meta.url}/>
+<meta property="og:image" content={meta.image}/>
+<meta name="twitter:card" content="summary"/>
 <link rel="icon" href="/ui/assets/favicon-32.png"/>
 <link rel="stylesheet" href="/ui/style.css"/>
-<script is:inline>
-try {
-  const p=localStorage.getItem('ex-theme')||'system';
-  document.documentElement.dataset.theme=['black','gray','light'].includes(p)?p:(matchMedia('(prefers-color-scheme:dark)').matches?'black':'light');
-} catch {}
-</script>
+<script is:inline src="/ui-search/theme-init.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">{page.lang==='en'?'Skip to content':'跳转至内容'}</a>

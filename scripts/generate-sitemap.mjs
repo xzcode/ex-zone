@@ -1,0 +1,12 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {canonical,LANGS} from './site-meta.mjs';
+const pages=JSON.parse(await readFile('src/generated/pages.json','utf8'));
+const urls=new Set(pages.map(p=>canonical(p.path,p.lang)));
+assert.equal(urls.size,pages.length);
+for(const p of pages)for(const l of LANGS)assert(urls.has(canonical(p.path,l)));
+const xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'];
+for(const p of pages)xml.push('  <url><loc>'+canonical(p.path,p.lang)+'</loc>'+[...LANGS,'x-default'].map(l=>'<xhtml:link rel="alternate" hreflang="'+l+'" href="'+canonical(p.path,l==='x-default'?'en':l)+'"/>').join('')+'</url>');
+xml.push('</urlset>');
+await writeFile('dist/sitemap.xml',xml.join('\n')+'\n');
+console.log('Generated pre-launch sitemap: '+urls.size+' canonical routes; robots and X-Robots-Tag remain noindex.');

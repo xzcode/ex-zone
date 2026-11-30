@@ -21,5 +21,9 @@ for(const id of PRODUCTS){
   next.products[id]=mergeProduct(id,list,latest,old.products?.[id],{listOk,latestOk,checkedAt});
   console.log(id,next.products[id].status,next.products[id].releases.length,failures.join('; '));
 }
+if(process.argv.includes('--require-complete')){
+  const failed=PRODUCTS.filter(id=>next.products[id].status!=='checked');
+  if(failed.length)throw Error('Incomplete refresh; existing snapshot preserved: '+failed.join(', '));
+}
 await mkdir(dirname(file),{recursive:true});
 await writeFile(file+'.tmp',JSON.stringify(next,null,2)+'\n');await rename(file+'.tmp',file);

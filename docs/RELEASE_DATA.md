@@ -11,3 +11,8 @@ Follow-up snapshot (2026-11-30, live run on Tokyo): 49 releases and 171 recogniz
 ## Catalog expansion
 
 Design EX and Execvori EX are included in the current twelve-product catalog. No official releases were found for either in the live 2026-11-30 snapshot. Design EX guide links target the pinned development commit; Execvori EX links reflect the service and CLI scope. Existing release history is retained.
+
+
+## Scheduled refresh
+
+.github/workflows/refresh-releases.yml schedules a strict verification every six hours (UTC), with manual dispatch. The job fails without replacing the existing snapshot if any product cannot be checked completely. It runs the normal release tests and static build, commits only changed snapshot data and uses an ordinary fast-forward push to master. Repository Actions and contents-write access are required. Live strict refresh was checked locally on all twelve repositories on 2026-11-30; the hosted workflow run has not yet been verified. Cloudflare auto-deployment remains conditional on the owner connecting the Git repository.

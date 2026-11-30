@@ -1,0 +1,3 @@
+# Pre-launch build: indexing is intentionally disabled.
+User-agent: *
+Disallow: /
