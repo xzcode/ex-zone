@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "status": "review-candidate",
-  "approved": false,
+  "status": "owner-approved-design-locked",
+  "approved": true,
   "prototype": "offline.html",
   "prototype_sha256": "776be0346f252ecf2085e317eacc3b30dffd737b35cd49b579d234b1b82d0254",
   "prototype_git_blob": "b3d24ce997798c10f44e84649e69bfcd6589be60",
@@ -92,5 +92,8 @@
     "live_downloads": "not tested",
     "actual_screenshots": "pending"
   },
-  "production_deployed": false
+  "production_deployed": false,
+  "approved_on": "2026-11-30",
+  "approval_scope": "UI-01 through UI-11 visual design, layout, themes and responsive treatment; not production readiness",
+  "requires_explicit_approval_for_visual_changes": true
 }

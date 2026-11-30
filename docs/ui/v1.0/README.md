@@ -1,6 +1,6 @@
 # EX Zone website — UI design V1.0
 
-Status: **complete interactive design candidate; awaiting owner review**, not a deployed website.
+Status: **owner-approved visual design; locked 2026-11-30**, not a deployed website.
 
 ## Review the actual prototype
 
@@ -26,7 +26,7 @@ Download [offline.html](offline.html) from this directory and open it in a local
 
 Use EX Brand V1.0 exactly. The official reference is xzcode/ex-series-logos/BRAND_LOCK.md. Do not regenerate or recolor product icons, move their top-right brand badges, change their main glyphs, or substitute another family. The prototype uses the source-derived review icons and EX wordmark, not new designs. Product card icons should stay within their review-resolution suitability. New products must follow the central brand rules.
 
-Use a restrained enterprise layout, deep charcoal backgrounds, electric-blue accents, silver-white mark, consistent rounded surfaces, thin dividers and clear foreground hierarchy. Keep one header, footer, button, filter, product card and navigation design language. The preview is the authoritative candidate for proportions and visual tokens; no gratuitous new gradients or alternate themes. Black, gray and soft-white palettes are implemented; follow the system by default. The language default is English, with Simplified Chinese and machine-converted Traditional Chinese preview. Traditional Chinese copy requires editorial verification.
+Use a restrained enterprise layout, deep charcoal backgrounds, electric-blue accents, silver-white mark, consistent rounded surfaces, thin dividers and clear foreground hierarchy. Keep one header, footer, button, filter, product card and navigation design language. The approved preview is the authoritative reference for proportions and visual tokens; no gratuitous new gradients or alternate themes. Black, gray and soft-white palettes are implemented; follow the system by default. The language default is English, with Simplified Chinese and machine-converted Traditional Chinese preview. Traditional Chinese copy requires editorial verification.
 
 Responsive design must retain reachable navigation, avoid horizontal page overflow, keep the product/download selector accessible, and reflow cards and detail layouts. Actual screen captures and verified product descriptions are required for public product pages. The product UI image in the prototype is explicitly an illustrative layout, not an actual DB EX screenshot.
 
@@ -40,4 +40,4 @@ The actual implementation remains Astro/TypeScript with static output, shared ty
 
 All ten desktop routes and their mobile counterparts were rendered at 1440px and 390px, using Chromium with the self-contained HTML. The 16 source brand assets were checksum-verified locally; no product artwork was modified. No page-level JavaScript errors, broken images or horizontal page overflow were observed. Nine interactions passed: product search, category filtering, platform filtering and expected download URL, no-release fallback, stable/prerelease filtering, three themes, language switching, system-theme selection and mobile navigation. Storage persistence after browser reload could not be verified in the opaque preview context; browser navigation to local file/localhost was blocked by the test environment. Full keyboard and assistive-technology audit and real device/browser matrix are still pending.
 
-All 11 UI scopes are represented in the exact archived interactive prototype. Individual rendered PNG preview screenshots and modular source files are provided separately in the design review ZIP, not this Git commit. Do not call this owner-approved website artwork until explicit review. Keep earlier versions rather than overwrite approved work.
+All 11 UI scopes are represented in the exact archived interactive prototype. Individual rendered PNG preview screenshots and modular source files are provided separately in the design review ZIP, not this Git commit. The owner explicitly approved UI V1.0 on 2026-11-30. Preserve the exact prototype. Any visual deviation requires explicit approval and a new version. Implementation defects and factual content updates may be fixed without altering the approved layout.
