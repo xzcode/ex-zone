@@ -11,7 +11,9 @@
     "dev": "npm run prepare:ui && astro dev",
     "build": "npm run prepare:ui && astro build && node scripts/check-dist.mjs",
     "preview": "astro preview",
-    "test": "npm run prepare:ui"
+    "test": "npm run test:releases && npm run prepare:ui",
+    "sync:releases": "node scripts/sync-releases.mjs",
+    "test:releases": "node --test scripts/release-data.test.mjs"
   },
   "dependencies": {
     "astro": "7.4.13"

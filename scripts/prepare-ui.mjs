@@ -29,7 +29,24 @@ const replace = (s, from, to) => { assert(s.includes(from), `Migration anchor mi
 const routeHelpers = `function routePath(r,p,l){const prefix=l==='en'?'':'/'+l.toLowerCase();let tail=r==='home'?'':r==='product'?'products/'+p:r==='versions'?'products/'+p+'/versions':r+(p&&['downloads','docs'].includes(r)?'/'+p:'');return prefix+'/'+(tail?tail+'/':'')}
 function rewriteLinks(html){return html.replace(/href="\\#(home|products|product|downloads|versions|docs|changelog|developers|about|preferences)(?:\\/([a-z0-9-]+))?"/g,(_m,r,p)=>'href="'+routePath(r,p,lang)+'"')}
 `;
-let runtime = app;
+const releaseSnapshot=JSON.parse(await read('data/releases.json'));
+assert.equal(releaseSnapshot.schema,1);
+assert.deepEqual(Object.keys(releaseSnapshot.products).sort(), [...ids].sort());
+const latest=Object.fromEntries(ids.flatMap(id=>{const p=releaseSnapshot.products[id];const r=p.releases.find(x=>!x.pre&&x.tag===p.stableTag);return r?[[id,r]]:[]}));
+const history=ids.flatMap(id=>releaseSnapshot.products[id].releases).sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
+let runtime = app.replace(/^const latest=.*$/m,'const latest='+JSON.stringify(latest)+';').replace(/^const history=.*$/m,'const history='+JSON.stringify(history)+';');
+runtime = replace(runtime,"[products[1],products[0]].map(releaseCard)","products.filter(p=>latest[p.id]).sort((a,b)=>latest[b.id].publishedAt.localeCompare(latest[a.id].publishedAt)).slice(0,2).map(releaseCard)");
+runtime = replace(runtime,"Official GitHub snapshot from 30 November 2026.","GitHub release snapshot, checked "+releaseSnapshot.checkedAt+".");
+runtime = replace(runtime,"2026-11-30 官方 GitHub 发布快照。",releaseSnapshot.checkedAt+" 官方 GitHub 发布快照。");
+runtime = replace(runtime,"Preview uses verified release links from 30 Nov 2026. It is not a live release service; supported systems and file availability follow each repository.","Release snapshot checked "+releaseSnapshot.checkedAt+". If synchronization is unavailable, last-known records may be retained. Check GitHub for current availability.");
+runtime = replace(runtime,"预览使用 2026-11-30 核对的发布链接，并非实时发布服务；支持的系统及文件以各仓库为准。",releaseSnapshot.checkedAt+" 发布数据快照；同步失败时可能保留上次记录，实际版本及安装包以 GitHub 为准。");
+runtime = replace(runtime,"Snapshot · 2026-11-30","Snapshot · "+releaseSnapshot.checkedAt);
+runtime = replace(runtime,"快照 · 2026-11-30","快照 · "+releaseSnapshot.checkedAt);
+runtime = replace(runtime,"files.map(([file,bytes,os,arch])","files.map(([file,bytes,os,arch,url])");
+runtime = replace(runtime,"source+'/download/'+r.tag+'/'+encodeURIComponent(file)","url");
+runtime = replace(runtime,"['All','Windows','macOS','Linux'].map","['All','Windows','macOS','Linux',...(r?.files.some(f=>f[2]==='Android')?['Android']:[])].map");
+runtime = runtime.replaceAll("GH+p.id+'/releases/tag/'+r.tag","r.url").replaceAll('${r.tag}','${esc(r.tag)}').replaceAll('${r.date}','${esc(r.date)}');
+
 runtime = replace(runtime,"const asset=n=>window.EX_ASSETS?.[n]||('assets/'+n);","const asset=n=>'/ui/assets/'+n;\n"+routeHelpers);
 runtime = replace(runtime,"let lang=store.get('ex-lang')||'en'","let lang=document.documentElement.lang||'en'");
 runtime = replace(runtime,"document.title='EX Zone — '+(route==='home'?'Software ecosystem':route);",'');

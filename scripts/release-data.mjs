@@ -1,0 +1,32 @@
+export const PRODUCTS=['shell-ex','db-ex','toolbox-ex','diff-ex','cdc-ex','office-ex','mail-ex','remote-ex','network-ex','battle-ex'];
+export function normalize(id,r){
+  if(!r||r.draft||typeof r.tag_name!=='string'||!r.tag_name||r.tag_name.length>160||!r.published_at||!Number.isFinite(Date.parse(r.published_at)))return null;
+  const prefix='https://github.com/xzcode/'+id+'/releases/';
+  const valid=(url,kind)=>typeof url==='string'&&url.startsWith(prefix+kind+'/')&&!/[\x00-\x20"'<>\\]/.test(url);
+  if(!valid(r.html_url,'tag'))return null;
+  const files=[];
+  for(const a of r.assets||[]){
+    if(typeof a.name!=='string'||a.name.length>250||!Number.isSafeInteger(a.size)||a.size<=0||!valid(a.browser_download_url,'download'))continue;
+    const n=a.name.toLowerCase();let os;
+    if(/\.(exe|msi|msix)$/.test(n))os='Windows';
+    else if(/\.dmg$/.test(n))os='macOS';
+    else if(/\.(deb|rpm|appimage)$/.test(n))os='Linux';
+    else if(/\.apk$/.test(n))os='Android';
+    else if(/\.zip$/.test(n)&&/(?:^|[-_.])(mac|macos|darwin)(?:[-_.]|$)/.test(n))os='macOS';
+    else if(/\.zip$/.test(n)&&/(?:^|[-_.])(win|windows)(?:[-_.]|$)/.test(n))os='Windows';
+    else continue;
+    const arch=/(?:^|[-_.])(aarch64|arm64)(?:[-_.]|$)/.test(n)?(os==='macOS'?'Apple Silicon':'arm64'):/universal/.test(n)?'Universal':/(?:^|[-_.])(amd64|x86_64|x64)(?:[-_.]|$)/.test(n)?(os==='macOS'?'Intel x64':'x64'):/(?:^|[-_.])(i386|i686|x86)(?:[-_.]|$)/.test(n)?'x86':'Unspecified';
+    files.push([a.name,a.size,os,arch,a.browser_download_url]);
+  }
+  return {id,tag:r.tag_name,date:r.published_at.slice(0,10),publishedAt:r.published_at,pre:!!r.prerelease,url:r.html_url,files};
+}
+export function mergeProduct(id,list,latest,previous,{listOk,latestOk,checkedAt}){
+  let rows=[...list]; if(latest&&!rows.some(r=>r.tag===latest.tag))rows.push(latest);
+  let stale=!listOk||!latestOk;
+  if(stale||(!rows.length&&previous?.releases?.length)){
+    if(!rows.length&&previous?.releases?.length)stale=true;
+    for(const r of previous?.releases||[])if(!rows.some(x=>x.tag===r.tag))rows.push(r);
+  }
+  rows.sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
+  return {status:stale?(rows.length?'stale':'unavailable'):'checked',checkedAt:stale?(previous?.checkedAt||checkedAt):checkedAt,stableTag:latest&&!latest.pre?latest.tag:rows.find(r=>!r.pre)?.tag||null,releases:rows};
+}

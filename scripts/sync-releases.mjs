@@ -1,0 +1,25 @@
+import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
+import { resolve, dirname } from 'node:path';
+import { PRODUCTS, normalize, mergeProduct } from './release-data.mjs';
+const file=resolve('data/releases.json');
+let old={products:{}};
+try {old=JSON.parse(await readFile(file,'utf8'))} catch(e){if(e.code!=='ENOENT')throw e}
+const checkedAt=new Date().toISOString().slice(0,10);
+const next={schema:1,checkedAt,products:{}};
+const token=process.env.GITHUB_TOKEN;
+const headers={Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'EX-Zone-release-sync',...(token?{Authorization:'Bearer '+token}:{})};
+async function get(id,suffix){
+  const res=await fetch('https://api.github.com/repos/xzcode/'+id+'/releases'+suffix,{headers,signal:AbortSignal.timeout(15000),redirect:'error'});
+  if(res.status===404&&suffix==='/latest')return null;
+  if(!res.ok)throw Error('GitHub HTTP '+res.status);
+  return res.json();
+}
+for(const id of PRODUCTS){
+  let list=[],latest=null,listOk=false,latestOk=false,failures=[];
+  try {const data=await get(id,'?per_page=30');if(!Array.isArray(data))throw Error('Invalid release list');list=data.map(r=>normalize(id,r)).filter(Boolean);listOk=true;}catch(e){failures.push(String(e.message).slice(0,100))}
+  try {const data=await get(id,'/latest');latest=data?normalize(id,data):null;latestOk=!data||!!latest;}catch(e){failures.push(String(e.message).slice(0,100))}
+  next.products[id]=mergeProduct(id,list,latest,old.products?.[id],{listOk,latestOk,checkedAt});
+  console.log(id,next.products[id].status,next.products[id].releases.length,failures.join('; '));
+}
+await mkdir(dirname(file),{recursive:true});
+await writeFile(file+'.tmp',JSON.stringify(next,null,2)+'\n');await rename(file+'.tmp',file);
