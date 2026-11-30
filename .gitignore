@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+public/ui/
+src/generated/
+.wrangler/
+.env
+.env.*
+!.env.example

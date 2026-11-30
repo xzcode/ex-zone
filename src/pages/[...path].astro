@@ -1,0 +1,37 @@
+---
+import pages from '../generated/pages.json';
+export function getStaticPaths() {
+  return pages.map((page) => ({ params: { path: page.path || undefined }, props: { page } }));
+}
+const { page } = Astro.props;
+const titles: Record<string, string> = {
+  home:'EX Zone — Software ecosystem', products:'Products — EX Zone', product:'Product — EX Zone', downloads:'Downloads — EX Zone',
+  versions:'Version history — EX Zone', docs:'Documentation — EX Zone', changelog:'Changelog — EX Zone', developers:'Developers — EX Zone',
+  about:'About — EX Zone', preferences:'Preferences — EX Zone'
+};
+const title = ['product','versions'].includes(page.route) ? page.product + ' · ' + titles[page.route] : titles[page.route];
+---
+<!doctype html>
+<html lang={page.lang} data-theme="black" data-route={page.route} data-product={page.product}>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="color-scheme" content="dark light"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>{title}</title>
+<link rel="icon" href="/ui/assets/favicon-32.png"/>
+<link rel="stylesheet" href="/ui/style.css"/>
+<script is:inline>
+try {
+  const p=localStorage.getItem('ex-theme')||'system';
+  document.documentElement.dataset.theme=['black','gray','light'].includes(p)?p:(matchMedia('(prefers-color-scheme:dark)').matches?'black':'light');
+} catch {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">{page.lang==='en'?'Skip to content':'跳转至内容'}</a>
+<div id="app" set:html={page.markup}/>
+<script is:inline src="/ui/traditional.js"></script>
+<script is:inline src="/ui/runtime.js" defer></script>
+</body>
+</html>
