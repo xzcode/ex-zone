@@ -10,3 +10,5 @@ Owner approved UI V1.0 on 2026-11-30. UI-01–UI-11 are locked. The archived pro
 - Approval covers design, not deployment, final asset resolution, live release accuracy, licenses, real screenshots, editorial translation, or QA.
 
 Canonical brand resources: [xzcode/ex-brand](https://github.com/xzcode/ex-brand). The repository rename does not authorize any change to the approved layout or brand artwork. Preserve the original HTML blob and rewrite legacy links in generated pages only.
+
+Rollout asset source: [ex-brand@7086bb1](https://github.com/xzcode/ex-brand/tree/7086bb1e6c74a72b023703cd52630376118e7777/approved/v1.0/icons). Original UI and embedded PNGs remain unchanged.

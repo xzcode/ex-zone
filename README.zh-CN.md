@@ -1,5 +1,7 @@
 # EX Zone
 
+<img src="assets/ex-brand/icon.png" width="80" height="80" alt="EX Zone logo" />
+
 EX 系列软件统一品牌官网。
 
 **官网：** https://ex-zone.com（尚未部署）

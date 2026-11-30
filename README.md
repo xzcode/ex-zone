@@ -1,5 +1,7 @@
 # EX Zone
 
+<img src="assets/ex-brand/icon.png" width="80" height="80" alt="EX Zone logo" />
+
 The unified website for the EX software ecosystem.
 
 **Website:** https://ex-zone.com (not yet deployed)
