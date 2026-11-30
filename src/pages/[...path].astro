@@ -9,7 +9,7 @@ const titles: Record<string, string> = {
   versions:'Version history — EX Zone', docs:'Documentation — EX Zone', changelog:'Changelog — EX Zone', developers:'Developers — EX Zone',
   about:'About — EX Zone', preferences:'Preferences — EX Zone'
 };
-const title = ['product','versions'].includes(page.route) ? page.product + ' · ' + titles[page.route] : titles[page.route];
+const title = ['product','versions','docs','downloads'].includes(page.route) ? page.product.replace(/-ex$/, ' EX').replace(/^[a-z]/, c => c.toUpperCase()) + ' · ' + titles[page.route] : titles[page.route];
 ---
 <!doctype html>
 <html lang={page.lang} data-theme="black" data-route={page.route} data-product={page.product}>
@@ -33,5 +33,6 @@ try {
 <div id="app" set:html={page.markup}/>
 <script is:inline src="/ui/traditional.js"></script>
 <script is:inline src="/ui/runtime.js" defer></script>
+{page.route === 'docs' && <script is:inline src="/ui-search/doc-search.js" defer></script>}
 </body>
 </html>

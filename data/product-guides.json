@@ -1,0 +1,197 @@
+{
+  "shell-ex": {
+    "en": "Shell EX is an SSH workbench with terminal sessions, server monitoring, SFTP and file transfers. Use the installer for your OS and architecture. The published macOS build is ad-hoc signed and not notarized; Windows may report an unknown publisher. Linux DEB targets compatible Debian-based systems.",
+    "zh": "Shell EX 提供 SSH 终端、服务器监控、SFTP 和文件传输工作区。根据系统和架构选择安装包。公开的 macOS 构建为临时签名且未经公证；Windows 可能提示未知发布者。Linux DEB 面向兼容的 Debian 系发行版。",
+    "links": [
+      [
+        "Getting started",
+        "快速开始",
+        "README.md#getting-started"
+      ],
+      [
+        "Known limitations",
+        "已知限制",
+        "README.md#known-limitations"
+      ]
+    ]
+  },
+  "db-ex": {
+    "en": "The project documents six database engines: MySQL, MariaDB, MongoDB, Redis, SQLite and ClickHouse. Start with a saved or temporary connection, test it, and use the query workspace. New sessions default to read-only; writes require explicit confirmation. Consult the engine-specific limitations before migration or synchronization.",
+    "zh": "项目文档列出 MySQL、MariaDB、MongoDB、Redis、SQLite 和 ClickHouse 六种数据库。先建立并测试保存连接或临时连接，再使用查询工作区。新会话默认只读，写入需要明确确认；迁移和同步前核对引擎限制。",
+    "links": [
+      [
+        "Features and write protection",
+        "功能与写入保护",
+        "README.md#功能"
+      ],
+      [
+        "Data comparison",
+        "数据差异比较",
+        "docs/M13_DATA_COMPARE.md"
+      ],
+      [
+        "Migration",
+        "数据迁移",
+        "docs/M12_MIGRATION.md"
+      ]
+    ]
+  },
+  "toolbox-ex": {
+    "en": "Toolbox EX provides offline developer utilities including JSON formatting, Base64, AES, hash/HMAC, key generation and data conversion. The repository documents local data handling and compatibility limitations; JWT inspection alone does not verify signatures.",
+    "zh": "Toolbox EX 提供 JSON 格式化、Base64、AES、哈希/HMAC、密钥生成和数据转换等离线开发工具。查看官方本地数据说明及兼容限制；JWT 内容查看并不等同于签名验证。",
+    "links": [
+      [
+        "User guide",
+        "使用指南",
+        "docs/USAGE.md"
+      ],
+      [
+        "Compatibility and limitations",
+        "兼容与限制",
+        "README.md#compatibility-and-limitations"
+      ]
+    ]
+  },
+  "diff-ex": {
+    "en": "Diff EX combines a text, file and folder comparison workspace with a Rust comparison engine. The published version is a preview; development capabilities such as newer large-data features may not be in that preview. Review the workflow and inspect synchronization plans before applying changes.",
+    "zh": "Diff EX 结合文本、文件和目录对比工作区与 Rust 比较引擎。公开版本属于预览版，较新的大数据能力等开发功能未必包含其中。执行同步前查看操作流程和变更计划。",
+    "links": [
+      [
+        "Everyday workflow",
+        "日常操作",
+        "README.md#everyday-workflow"
+      ],
+      [
+        "Architecture and scope",
+        "架构与范围",
+        "README.md#architecture-and-scope"
+      ],
+      [
+        "Roadmap",
+        "路线图",
+        "docs/ROADMAP.md"
+      ]
+    ]
+  },
+  "cdc-ex": {
+    "en": "CDC EX is a self-hosted one-way change capture and synchronization service. The management UI can be started using Docker Compose following the operator runbook. Create and test source/target connections, validate mappings, then start tasks. Kafka is optional; ordinary ClickHouse tables do not provide general row-level CDC.",
+    "zh": "CDC EX 是自托管单向数据变更捕获与同步服务。根据运维手册使用 Docker Compose 启动管理界面，创建并测试源和目标连接，验证映射后再启动任务。Kafka 可选，普通 ClickHouse 表不具备通用行级 CDC。",
+    "links": [
+      [
+        "Operator runbook",
+        "运维手册",
+        "docs/RUNBOOK.md"
+      ],
+      [
+        "Connector matrix",
+        "连接器矩阵",
+        "README.md#connectors"
+      ],
+      [
+        "Known scope",
+        "已知范围",
+        "docs/V1_SCOPE.md"
+      ]
+    ]
+  },
+  "office-ex": {
+    "en": "Office EX provides document, spreadsheet and presentation editing with independent document models. Published development previews support a bounded set of DOC/DOCX, XLS/XLSX and PPT/PPTX operations; do not assume full Office compatibility. Back up important files and keep system security protections enabled.",
+    "zh": "Office EX 采用独立文档模型，提供文档、表格和演示文稿编辑。已发布开发预览仅覆盖经过验证的 DOC/DOCX、XLS/XLSX、PPT/PPTX 功能子集，不代表完全兼容 Office。请备份重要文件并保留系统安全保护。",
+    "links": [
+      [
+        "Document features",
+        "文档功能",
+        "README.md#features"
+      ],
+      [
+        "Development status",
+        "开发状态",
+        "README.md#development-status"
+      ]
+    ]
+  },
+  "mail-ex": {
+    "en": "Mail EX is a local-first email client with IMAP, SMTP, POP3 and a unified inbox. The public versions are previews. Use a test mailbox first; actual provider authorization, some desktop interactions and macOS installer verification remain open in the project documentation.",
+    "zh": "Mail EX 是本地优先邮件客户端，提供 IMAP、SMTP、POP3 和统一收件箱。公开版本为预览版，建议先使用测试邮箱；真实服务商授权、部分桌面交互及 macOS 安装包验证仍有待验收。",
+    "links": [
+      [
+        "Security notes",
+        "安全说明",
+        "README.md#security-notes"
+      ],
+      [
+        "Product specification",
+        "产品规范",
+        "docs/PRODUCT.md"
+      ],
+      [
+        "Build evidence",
+        "构建证据",
+        "docs/BUILD_EVIDENCE.md"
+      ]
+    ]
+  },
+  "remote-ex": {
+    "en": "Remote EX targets private-deployment remote desktop, explicit connection authorization and visible sessions. Published alpha packages do not establish full real-device or commercial readiness. Consult protocol/security and platform delivery notes for setup and current verification boundaries.",
+    "zh": "Remote EX 面向私有部署远程桌面，强调明确授权与可见会话。公开 Alpha 包不代表已完成真实设备或商用验收。安装和配置前查看协议安全、平台交付及当前验收边界。",
+    "links": [
+      [
+        "Product scope",
+        "产品范围",
+        "docs/PRD.md"
+      ],
+      [
+        "Protocol and security",
+        "协议与安全",
+        "docs/PROTOCOL_SECURITY.md"
+      ],
+      [
+        "Delivery verification",
+        "交付验收",
+        "docs/M10_DELIVERY.md"
+      ]
+    ]
+  },
+  "network-ex": {
+    "en": "Network EX targets self-hosted virtual networking with encrypted direct P2P and relay fallback. The server supports all, management and relay modes. Consult the deployment guide and current test status; mobile builds and actual platform support have separate acceptance requirements.",
+    "zh": "Network EX 面向自托管虚拟局域网，优先使用加密 P2P 直连并以中继兜底。服务端支持 all、management 和 relay 三种模式。参考部署指南及实测状态，移动端构建和平台支持需分别验收。",
+    "links": [
+      [
+        "Deployment",
+        "部署指南",
+        "docs/DEPLOYMENT.md"
+      ],
+      [
+        "Security",
+        "安全设计",
+        "docs/SECURITY.md"
+      ],
+      [
+        "Current status",
+        "阶段状态",
+        "docs/STATUS.md"
+      ]
+    ]
+  },
+  "battle-ex": {
+    "en": "Battle EX targets self-hosted PC LAN multiplayer, rooms and competition management using Network Core EX. The project documents verified native Windows networking tests, but actual commercial-game compatibility, complex NAT reliability and production-scale acceptance remain open. Ranked play requires a trusted result issuer.",
+    "zh": "Battle EX 基于 Network Core EX，面向自托管 PC 局域网联机、房间和竞赛管理。项目记录了 Windows 原生网络测试，但真实商业游戏兼容、复杂 NAT 可靠性及生产规模验收仍未关闭。排位赛需要可信成绩签发方。",
+    "links": [
+      [
+        "Game compatibility",
+        "游戏兼容",
+        "README.md#game-compatibility"
+      ],
+      [
+        "Network and discovery",
+        "网络服务与发现",
+        "docs/M4_NETWORK_SERVICE_AND_DISCOVERY.md"
+      ],
+      [
+        "Deployment and configuration",
+        "部署与配置",
+        "docs/M2_IMPLEMENTATION.md"
+      ]
+    ]
+  }
+}

@@ -55,6 +55,15 @@ runtime = replace(runtime,"let [r,p]=(location.hash.slice(1)||'home').split('/')
 runtime = replace(runtime,"lang=v;store.set('ex-lang',lang)","if(!['en','zh-CN','zh-TW'].includes(v))return;store.set('ex-lang',v);window.location.assign(routePath(route,['product','versions','docs','downloads'].includes(route)?id:undefined,v));return");
 runtime = replace(runtime,".innerHTML=catalogContent()",".innerHTML=rewriteLinks(catalogContent())");
 runtime = replace(runtime,"window.addEventListener('hashchange',navigate);",'');
+const guides=JSON.parse(await read('data/product-guides.json'));
+assert.deepEqual(Object.keys(guides).sort(), [...ids].sort());
+for(const id of ids)for(const row of guides[id].links)assert(/^(?:README\.md(?:#[^<>"\s]+)?|docs\/[A-Za-z0-9_.-]+\.md)$/.test(row[2]), row[2]);
+runtime = replace(runtime,"function docs(){let p=find(id);","const productGuides="+JSON.stringify(guides)+";\nfunction docs(){let p=find(id);");
+runtime = replace(runtime,"<h3 id=\"start\">${t('Getting started','快速开始')}</h3>","<div data-pagefind-ignore class=\"toolbar\"><input type=\"search\" class=\"search\" data-doc-search aria-label=\"${t('Search EX Zone','搜索 EX Zone')}\" placeholder=\"${t('Search EX Zone…','搜索 EX Zone…')}\"><div id=\"doc-search-status\" role=\"status\" aria-live=\"polite\"></div></div><div id=\"doc-search-results\" data-pagefind-ignore></div><h3 id=\"start\">${t('Getting started','快速开始')}</h3>");
+runtime = replace(runtime,"<p class=\"previewnote\">${t('Page design preview: detailed, verified product documentation and full-text search will be connected during implementation.','页面设计预览：详细产品文档与全文搜索将在开发阶段接入。')}</p>","<h3 id=\"guide\">${t('Product-specific guidance','产品专项指南')}</h3><p>${esc(t(productGuides[p.id].en,productGuides[p.id].zh))}</p><div class=\"docblocks\">${productGuides[p.id].links.map(([en,zh,path])=>{const [file,hash]=path.split('#');const href=GH+p.id+'/blob/master/'+file+(hash?'#'+encodeURIComponent(hash):'');return '<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"'+esc(href)+'\">'+esc(t(en,zh))+'<span>'+esc(t('Official repository documentation','官方仓库文档'))+'</span></a>'}).join('')}</div><p class=\"previewnote\">${t('Source: official repository README and linked documentation, checked 30 Nov 2026. Consult the repository for current limitations.','资料来源：官方仓库 README 及其文档链接，核对日期 2026-11-30；当前限制以仓库为准。')}</p>");
+runtime = replace(runtime,"['licenses',t('Licenses','许可证')]].map","['licenses',t('Licenses','许可证')],['guide',t('Product guide','产品指南')]].map");
+runtime = replace(runtime,"<main id=\"main\" tabindex=\"-1\">","<main id=\"main\" tabindex=\"-1\" data-pagefind-body data-pagefind-filter=\"section:${route}\">");
+
 await save('public/ui/runtime.js', runtime);
 const common = ['home','products','downloads','docs','changelog','developers','about','preferences'].map(route=>({route,product:'db-ex',suffix:route==='home'?'':route}));
 const details = ids.flatMap(product=>[{route:'product',product,suffix:'products/'+product},{route:'versions',product,suffix:'products/'+product+'/versions'},{route:'downloads',product,suffix:'downloads/'+product},{route:'docs',product,suffix:'docs/'+product}]);
