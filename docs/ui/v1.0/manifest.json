@@ -5,7 +5,7 @@
   "prototype": "offline.html",
   "prototype_sha256": "776be0346f252ecf2085e317eacc3b30dffd737b35cd49b579d234b1b82d0254",
   "prototype_git_blob": "b3d24ce997798c10f44e84649e69bfcd6589be60",
-  "brand_source": "xzcode/ex-series-logos",
+  "brand_source": "xzcode/ex-brand",
   "brand_release": "v1.0.0-rc.1",
   "routes": [
     {

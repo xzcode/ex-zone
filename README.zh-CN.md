@@ -28,3 +28,5 @@ npm run dev
 [实施与验收记录](docs/IMPLEMENTATION.md) · [路线图](docs/ROADMAP.md) · [部署规范](docs/DEPLOYMENT.md)。
 
 各产品的开源协议独立，官网协议及法律信息待确认。
+
+统一品牌资源：[xzcode/ex-brand](https://github.com/xzcode/ex-brand)。

@@ -8,3 +8,5 @@ Owner approved UI V1.0 on 2026-11-30. UI-01–UI-11 are locked. The archived pro
 - No invented screenshots, version numbers, documentation, license claims or download links. Update factual content independently from visual design.
 - For production, implement static routes with Astro/TypeScript, shared product metadata, accessible interactions, release synchronization, and Pagefind. Fix functional/accessibility bugs without gratuitous visual changes. Require owner approval for design changes and record a new UI version.
 - Approval covers design, not deployment, final asset resolution, live release accuracy, licenses, real screenshots, editorial translation, or QA.
+
+Canonical brand resources: [xzcode/ex-brand](https://github.com/xzcode/ex-brand). The repository rename does not authorize any change to the approved layout or brand artwork. Preserve the original HTML blob and rewrite legacy links in generated pages only.

@@ -64,6 +64,20 @@ runtime = replace(runtime,"<p class=\"previewnote\">${t('Page design preview: de
 runtime = replace(runtime,"['licenses',t('Licenses','许可证')]].map","['licenses',t('Licenses','许可证')],['guide',t('Product guide','产品指南')]].map");
 runtime = replace(runtime,"<main id=\"main\" tabindex=\"-1\">","<main id=\"main\" tabindex=\"-1\" data-pagefind-body data-pagefind-filter=\"section:${route}\">");
 
+// Repository rename: change links in generated output, never the locked input.
+runtime = runtime.replaceAll("ex-series-logos", "ex-brand");
+runtime = replace(runtime,"Verified release snapshot · 30 Nov 2026","Verified release snapshot · "+releaseSnapshot.checkedAt);
+runtime = replace(runtime,"已核对发布快照 · 2026-11-30","已核对发布快照 · "+releaseSnapshot.checkedAt);
+// Stable-first downloads; explicitly labelled prerelease when no stable version exists.
+const previewLatest=Object.fromEntries(ids.flatMap(id=>{const r=releaseSnapshot.products[id].releases.find(x=>x.pre);return r?[[id,r]]:[]}));
+runtime = replace(runtime,"function download(){let p=find(id),r=latest[p.id];","const previewLatest="+JSON.stringify(previewLatest)+";\nfunction download(){let p=find(id),r=latest[p.id]||previewLatest[p.id];");
+runtime = replace(runtime,"${r?`<span class=\"chip\">${esc(r.tag)}</span>`:`<span class=\"chip neutral\">${t('Check GitHub','查看 GitHub')}</span>`}","${r?`<span class=\"chip ${r.pre?'neutral':''}\">${esc(r.tag)}${r.pre?' · '+t('Preview','预览版'):''}</span>`:`<span class=\"chip neutral\">${t('Check GitHub','查看 GitHub')}</span>`}");
+runtime = replace(runtime,"No stable release was verified for this product in the snapshot.","No published release was verified for this product in the snapshot.");
+runtime = replace(runtime,"当前快照未核对到该产品的稳定版本。","当前快照未核对到该产品的发布版本。");
+runtime = replace(runtime,"No verified installer for this platform in the preview.","No verified installer for this platform in the selected release.");
+runtime = replace(runtime,"当前预览没有该平台已核对的安装包。","当前版本没有该平台已核对的安装包。");
+runtime = replace(runtime,"platform='All';showPre=false;category='all';query='';render();","platform='All';showPre=route==='versions'&&!latest[id];category='all';query='';render();");
+
 await save('public/ui/runtime.js', runtime);
 const common = ['home','products','downloads','docs','changelog','developers','about','preferences'].map(route=>({route,product:'db-ex',suffix:route==='home'?'':route}));
 const details = ids.flatMap(product=>[{route:'product',product,suffix:'products/'+product},{route:'versions',product,suffix:'products/'+product+'/versions'},{route:'downloads',product,suffix:'downloads/'+product},{route:'docs',product,suffix:'docs/'+product}]);

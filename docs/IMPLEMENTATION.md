@@ -29,3 +29,7 @@ Tested commit a34178628fd2edb70f6951188165ee8b34695490 on the isolated Tokyo wor
 - Data snapshot contains 23 release records and 89 recognized installer links; original source lookup was through GitHub connector. Live sync command, actual binary download and production-browser search interaction have not been end-to-end tested. No production deployment or domain changes.
 
 The tested server lacks a Chromium executable; final interactive browser acceptance remains pending. M0 build gate is satisfied; M1–M4 implementation is in place but production acceptance and maintainability refactor are not closed. The brand assets are source-derived approved-direction review assets suitable for website-sized display, not native HD.
+
+## Follow-up: canonical brand repository and live release refresh
+
+The owner renamed the central brand repository to xzcode/ex-brand. Current documentation and generated site links use that name; the immutable approved UI HTML is unchanged. Live GitHub release synchronization ran successfully for all 10 catalog products on 2026-11-30 and returned 49 records and 171 recognized installer links (Shell EX v0.4.20; DB EX v1.2.0). Snapshot committed from the actual command output. Stable-first download logic now includes an explicitly labelled latest prerelease for preview-only products. Build and browser validation of this follow-up are recorded separately.
