@@ -15,7 +15,7 @@ The first release links to GitHub Releases instead of uploading large binary fil
 - Deploy command: npx wrangler deploy
 - Static assets directory: ./dist
 
-Pin Node.js and dependencies in the actual scaffold. Commit the dependency lockfile. Configure Wrangler to serve static assets only (no main script required for a fully prerendered site). Verify current Cloudflare limits and account configuration before launch.
+Node.js 24 is selected and the actual npm lockfile is committed. Use npm ci. The tested static build and Wrangler dry-run passed; build:refresh is an optional refresh-and-build command. Configure Wrangler to serve static assets only (no main script required for a fully prerendered site). Verify current Cloudflare limits and account configuration before launch.
 
 ## Cloudflare dashboard steps (after the scaffold is pushed)
 
@@ -40,3 +40,7 @@ Do not commit Cloudflare tokens, R2 credentials, or GitHub PATs. Use platform-ma
 ## Current status
 
 No Worker or custom domain has been configured by this repository yet. This document describes the intended settings, not a completed deployment.
+
+## Preflight result
+
+The final static build on Node 24 generated 144 HTML pages and 480 asset files, including three Pagefind language indexes. `npx --no-install wrangler deploy --dry-run` passed; no deployment or domain binding was performed. Keep noindex until production acceptance. See [IMPLEMENTATION.md](IMPLEMENTATION.md).
