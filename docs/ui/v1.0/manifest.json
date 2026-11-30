@@ -1,0 +1,96 @@
+{
+  "version": "1.0",
+  "status": "review-candidate",
+  "approved": false,
+  "prototype": "offline.html",
+  "prototype_sha256": "776be0346f252ecf2085e317eacc3b30dffd737b35cd49b579d234b1b82d0254",
+  "prototype_git_blob": "b3d24ce997798c10f44e84649e69bfcd6589be60",
+  "brand_source": "xzcode/ex-series-logos",
+  "brand_release": "v1.0.0-rc.1",
+  "routes": [
+    {
+      "ui": "UI-01",
+      "hash": "home",
+      "desktop_render": "pass",
+      "mobile_render": "pass"
+    },
+    {
+      "ui": "UI-02",
+      "hash": "products",
+      "desktop_render": "pass",
+      "mobile_render": "pass"
+    },
+    {
+      "ui": "UI-03",
+      "hash": "product/db-ex",
+      "desktop_render": "pass",
+      "mobile_render": "pass"
+    },
+    {
+      "ui": "UI-04",
+      "hash": "downloads/db-ex",
+      "desktop_render": "pass",
+      "mobile_render": "pass"
+    },
+    {
+      "ui": "UI-05",
+      "hash": "versions/db-ex",
+      "desktop_render": "pass",
+      "mobile_render": "pass"
+    },
+    {
+      "ui": "UI-06",
+      "hash": "docs/db-ex",
+      "desktop_render": "pass",
+      "mobile_render": "pass"
+    },
+    {
+      "ui": "UI-07",
+      "hash": "changelog",
+      "desktop_render": "pass",
+      "mobile_render": "pass"
+    },
+    {
+      "ui": "UI-08",
+      "hash": "developers",
+      "desktop_render": "pass",
+      "mobile_render": "pass"
+    },
+    {
+      "ui": "UI-09",
+      "hash": "about",
+      "desktop_render": "pass",
+      "mobile_render": "pass"
+    },
+    {
+      "ui": "UI-11",
+      "hash": "preferences",
+      "desktop_render": "pass",
+      "mobile_render": "pass"
+    }
+  ],
+  "mobile_scope": "UI-10",
+  "release_snapshot": "2026-11-30",
+  "themes": [
+    "system",
+    "black",
+    "gray",
+    "light"
+  ],
+  "locales": [
+    "en",
+    "zh-CN",
+    "zh-TW"
+  ],
+  "source_assets_verified": 16,
+  "tests": {
+    "js_page_errors": 0,
+    "desktop_width": 1440,
+    "mobile_width": 390,
+    "interaction_checks": 9,
+    "storage_reload_persistence": "not verified",
+    "live_downloads": "not tested",
+    "actual_screenshots": "pending"
+  },
+  "production_deployed": false
+}
