@@ -4,6 +4,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
+import { PRODUCTS } from './release-data.mjs';
 const root = resolve(import.meta.dirname, '..');
 const read = (p) => readFile(resolve(root, p), 'utf8');
 const save = async (p, data) => { const file = resolve(root, p); await mkdir(dirname(file), { recursive:true }); await writeFile(file, data); };
@@ -16,12 +17,24 @@ const [trad, embedded, app] = scripts;
 assert(embedded.startsWith('window.EX_ASSETS='));
 const assets = JSON.parse(embedded.slice('window.EX_ASSETS='.length).trim().replace(/;$/, ''));
 const css = source.match(/<style>([\s\S]*?)<\/style>/)?.[1]; assert(css);
-const ids = ['shell-ex','db-ex','toolbox-ex','diff-ex','cdc-ex','office-ex','mail-ex','remote-ex','network-ex','battle-ex'];
-const expected = [...ids,'network-core-ex','ex-zone','favicon-32','ex-dark','ex-light'].map(x=>x+'.png').sort();
+const originalIds = ['shell-ex','db-ex','toolbox-ex','diff-ex','cdc-ex','office-ex','mail-ex','remote-ex','network-ex','battle-ex'];
+const extra = JSON.parse(await read('data/additional-products.json'));
+const ids = [...originalIds, ...extra.map(p=>p.id)];
+assert.deepEqual(ids,PRODUCTS);
+assert.equal(new Set(ids).size,ids.length);
+const expected = [...originalIds,'network-core-ex','ex-zone','favicon-32','ex-dark','ex-light'].map(x=>x+'.png').sort();
 assert.deepEqual(Object.keys(assets).sort(), expected);
 for (const [name, uri] of Object.entries(assets)) {
   assert(/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(uri));
   await save('public/ui/assets/'+name, Buffer.from(uri.split(',')[1], 'base64'));
+}
+for (const p of extra) {
+  assert(/^[a-z0-9-]+$/.test(p.id));
+  assert(['productivity','developer'].includes(p.cat));
+  assert.equal(p.asset.path,'assets/ex-brand/products/'+p.id+'.png');
+  const png=await readFile(resolve(root,p.asset.path));
+  assert.equal(sha(png),p.asset.sha256,p.id+' brand source checksum mismatch');
+  await save('public/ui/assets/'+p.id+'.png',png);
 }
 await save('public/ui/style.css', css);
 await save('public/ui/traditional.js', trad);
@@ -35,6 +48,8 @@ assert.deepEqual(Object.keys(releaseSnapshot.products).sort(), [...ids].sort());
 const latest=Object.fromEntries(ids.flatMap(id=>{const p=releaseSnapshot.products[id];const r=p.releases.find(x=>!x.pre&&x.tag===p.stableTag);return r?[[id,r]]:[]}));
 const history=ids.flatMap(id=>releaseSnapshot.products[id].releases).sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
 let runtime = app.replace(/^const latest=.*$/m,'const latest='+JSON.stringify(latest)+';').replace(/^const history=.*$/m,'const history='+JSON.stringify(history)+';');
+const extraTuples=extra.map(({id,name,cat,en,zh,long,longzh})=>[id,name,cat,en,zh,long,longzh]);
+runtime=replace(runtime,'].map(([id,name,cat,en,zh,long,longzh])',','+extraTuples.map(x=>JSON.stringify(x)).join(',\n')+'\n].map(([id,name,cat,en,zh,long,longzh])');
 runtime = replace(runtime,"[products[1],products[0]].map(releaseCard)","products.filter(p=>latest[p.id]).sort((a,b)=>latest[b.id].publishedAt.localeCompare(latest[a.id].publishedAt)).slice(0,2).map(releaseCard)");
 runtime = replace(runtime,"Official GitHub snapshot from 30 November 2026.","GitHub release snapshot, checked "+releaseSnapshot.checkedAt+".");
 runtime = replace(runtime,"2026-11-30 官方 GitHub 发布快照。",releaseSnapshot.checkedAt+" 官方 GitHub 发布快照。");
@@ -57,10 +72,14 @@ runtime = replace(runtime,".innerHTML=catalogContent()",".innerHTML=rewriteLinks
 runtime = replace(runtime,"window.addEventListener('hashchange',navigate);",'');
 const guides=JSON.parse(await read('data/product-guides.json'));
 assert.deepEqual(Object.keys(guides).sort(), [...ids].sort());
-for(const id of ids)for(const row of guides[id].links)assert(/^(?:README\.md(?:#[^<>"\s]+)?|docs\/[A-Za-z0-9_.-]+\.md)$/.test(row[2]), row[2]);
+for(const id of ids){
+  const guide=guides[id];
+  assert(!guide.ref||/^[0-9a-f]{40}$/.test(guide.ref),id+' invalid guide ref');
+  for(const row of guide.links)assert(/^(?:README\.md(?:#[^<>"\s]+)?|docs\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.md)$/.test(row[2]),row[2]);
+}
 runtime = replace(runtime,"function docs(){let p=find(id);","const productGuides="+JSON.stringify(guides)+";\nfunction docs(){let p=find(id);");
 runtime = replace(runtime,"<h3 id=\"start\">${t('Getting started','快速开始')}</h3>","<div data-pagefind-ignore class=\"toolbar\"><input type=\"search\" class=\"search\" data-doc-search aria-label=\"${t('Search EX Zone','搜索 EX Zone')}\" placeholder=\"${t('Search EX Zone…','搜索 EX Zone…')}\"><div id=\"doc-search-status\" role=\"status\" aria-live=\"polite\"></div></div><div id=\"doc-search-results\" data-pagefind-ignore></div><h3 id=\"start\">${t('Getting started','快速开始')}</h3>");
-runtime = replace(runtime,"<p class=\"previewnote\">${t('Page design preview: detailed, verified product documentation and full-text search will be connected during implementation.','页面设计预览：详细产品文档与全文搜索将在开发阶段接入。')}</p>","<h3 id=\"guide\">${t('Product-specific guidance','产品专项指南')}</h3><p>${esc(t(productGuides[p.id].en,productGuides[p.id].zh))}</p><div class=\"docblocks\">${productGuides[p.id].links.map(([en,zh,path])=>{const [file,hash]=path.split('#');const href=GH+p.id+'/blob/master/'+file+(hash?'#'+encodeURIComponent(hash):'');return '<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"'+esc(href)+'\">'+esc(t(en,zh))+'<span>'+esc(t('Official repository documentation','官方仓库文档'))+'</span></a>'}).join('')}</div><p class=\"previewnote\">${t('Source: official repository README and linked documentation, checked 30 Nov 2026. Consult the repository for current limitations.','资料来源：官方仓库 README 及其文档链接，核对日期 2026-11-30；当前限制以仓库为准。')}</p>");
+runtime = replace(runtime,"<p class=\"previewnote\">${t('Page design preview: detailed, verified product documentation and full-text search will be connected during implementation.','页面设计预览：详细产品文档与全文搜索将在开发阶段接入。')}</p>","<h3 id=\"guide\">${t('Product-specific guidance','产品专项指南')}</h3><p>${esc(t(productGuides[p.id].en,productGuides[p.id].zh))}</p><div class=\"docblocks\">${productGuides[p.id].links.map(([en,zh,path])=>{const [file,hash]=path.split('#');const href=GH+p.id+'/blob/'+(productGuides[p.id].ref||'master')+'/'+file+(hash?'#'+encodeURIComponent(hash):'');return '<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"'+esc(href)+'\">'+esc(t(en,zh))+'<span>'+esc(t('Official repository documentation','官方仓库文档'))+'</span></a>'}).join('')}</div><p class=\"previewnote\">${t('Source: official repository README and linked documentation, checked 30 Nov 2026. Consult the repository for current limitations.','资料来源：官方仓库 README 及其文档链接，核对日期 2026-11-30；当前限制以仓库为准。')}</p>");
 runtime = replace(runtime,"['licenses',t('Licenses','许可证')]].map","['licenses',t('Licenses','许可证')],['guide',t('Product guide','产品指南')]].map");
 runtime = replace(runtime,"<main id=\"main\" tabindex=\"-1\">","<main id=\"main\" tabindex=\"-1\" data-pagefind-body data-pagefind-filter=\"section:${route}\">");
 
@@ -96,4 +115,4 @@ const paths = new Set(all.map(p=>'/'+(p.path?p.path+'/':'')));
 assert.equal(paths.size,all.length);
 for(const p of all) for(const m of p.markup.matchAll(/href="(\/[^"#]*)"/g)) assert(paths.has(m[1]), `Broken internal link: ${p.path} -> ${m[1]}`);
 await save('src/generated/pages.json',JSON.stringify(all));
-console.log(`Verified approved UI SHA-256; extracted ${expected.length} original PNGs; rendered ${all.length} localized static route bodies; all internal links resolve.`);
+console.log(`Verified approved UI SHA-256; extracted ${expected.length} original PNGs plus ${extra.length} verified additional product icons; rendered ${all.length} localized static route bodies; all internal links resolve.`);

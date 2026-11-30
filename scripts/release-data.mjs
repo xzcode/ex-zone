@@ -1,4 +1,4 @@
-export const PRODUCTS=['shell-ex','db-ex','toolbox-ex','diff-ex','cdc-ex','office-ex','mail-ex','remote-ex','network-ex','battle-ex'];
+export const PRODUCTS=['shell-ex','db-ex','toolbox-ex','diff-ex','cdc-ex','office-ex','mail-ex','remote-ex','network-ex','battle-ex','design-ex','execvori-ex'];
 export function normalize(id,r){
   if(!r||r.draft||typeof r.tag_name!=='string'||!r.tag_name||r.tag_name.length>160||!r.published_at||!Number.isFinite(Date.parse(r.published_at)))return null;
   const prefix='https://github.com/xzcode/'+id+'/releases/';

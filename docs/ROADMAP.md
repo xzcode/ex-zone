@@ -18,6 +18,8 @@ Launch a static-first, accessible, responsive multilingual product website at ex
 | remote-ex | Remote EX | Networking | xzcode/remote-ex |
 | network-ex | Network EX | Networking | xzcode/network-ex |
 | battle-ex | Battle EX | Gaming | xzcode/battle-ex |
+| design-ex | Design EX | Productivity | xzcode/design-ex |
+| execvori-ex | Execvori EX | Developer tools | xzcode/execvori-ex |
 
 This is the planned catalog; verify each repository, product description, license, screenshot, and release before publishing. Network Core EX belongs in developer resources, subject to verification.
 
@@ -27,7 +29,7 @@ This is the planned catalog; verify each repository, product description, licens
 | --- | --- | --- |
 | M0 | Initialize Astro/TypeScript, Tailwind, configuration, project conventions | Reproducible npm install/build, static dist, deployment config, bilingual README |
 | M1 | Header, footer, homepage, catalog, responsive layout, i18n, 3 themes | All primary navigation works, EN/zh-CN/zh-TW routes, saved preferences, mobile/keyboard accessibility |
-| M2 | Ten product detail pages, shared catalog schema, real assets | Each page links to correct repository, displays verified capabilities, uses real screenshots where available; no fabricated claims |
+| M2 | Twelve product detail pages, shared catalog schema, real assets | Each page links to correct repository, displays verified capabilities, uses real screenshots where available; no fabricated claims |
 | M3 | Downloads and release synchronization | Build-time cached GitHub releases metadata, stable/prerelease handling, OS/architecture mapping, correct links, missing-release fallback |
 | M4 | Documentation, change logs, search, support links | Indexed actual content, consistent navigation, working localized routes and fallback |
 | M5 | Preview, SEO, safety, Cloudflare production launch | Static build passes, internal links checked, preview verified, canonical domain and HTTPS work |

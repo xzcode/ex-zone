@@ -7,3 +7,7 @@ Pagefind 1.6.0 indexes the static site after Astro builds. The document center e
 Source links and product guides are centralized in data/product-guides.json. Actual software screenshots are still required, and deeper product manuals and release-specific feature verification remain incomplete.
 
 Reference: https://pagefind.app/docs/api/ and https://pagefind.app/docs/indexing/.
+
+## Catalog expansion
+
+Design EX and Execvori EX are included in the current twelve-product catalog. No official releases were found for either in the live 2026-11-30 snapshot. Design EX guide links target the pinned development commit; Execvori EX links reflect the service and CLI scope. Existing release history is retained.

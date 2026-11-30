@@ -193,5 +193,48 @@
         "docs/M2_IMPLEMENTATION.md"
       ]
     ]
+  },
+  "design-ex": {
+    "ref": "77a39ad11ab0c6459b000db8b7cbaaca4fa846e7",
+    "en": "Design EX is a local-first desktop editor in development. The milestone branch documents vector composition, responsive layout, prototypes and raster adjustments. The default branch currently holds foundation and branding assets, not the complete editor. Use the milestone README and acceptance records; no production compatibility or native package claim is made.",
+    "zh": "Design EX 是本地优先的桌面编辑器，目前处于开发阶段。阶段分支记录了矢量绘制、自适应布局、原型和栅格调整；默认分支仅包含基础及品牌资源，并非完整编辑器。请参考阶段分支说明和验收记录，不代表已完成正式平台兼容或安装包验收。",
+    "links": [
+      [
+        "Development README",
+        "开发分支说明",
+        "README.md"
+      ],
+      [
+        "M8 acceptance",
+        "M8 验收记录",
+        "docs/milestones/M8_ACCEPTANCE.md"
+      ]
+    ]
+  },
+  "execvori-ex": {
+    "en": "The M2 project documentation describes the local Java 21/WebFlux service, CLI, SQLite-backed projects and run history, approvals, and an optional Codex adapter. The deterministic stub and real-provider acceptance are distinct; review the development and security documentation before enabling external execution. No desktop client release is implied.",
+    "zh": "M2 项目文档介绍 Java 21/WebFlux 本地服务、CLI、SQLite 项目与执行历史、审批及可选 Codex 适配器。模拟测试与真实提供方验收相互独立；启用外部执行前查看开发和安全文档。并不代表已发布桌面客户端。",
+    "links": [
+      [
+        "Development guide",
+        "开发指南",
+        "docs/development.md"
+      ],
+      [
+        "Architecture",
+        "技术架构",
+        "docs/architecture.md"
+      ],
+      [
+        "M2 verification",
+        "M2 验证记录",
+        "docs/verification/m2.md"
+      ],
+      [
+        "Security boundary",
+        "安全边界",
+        "docs/security/threat-model.md"
+      ]
+    ]
   }
 }

@@ -1753,6 +1753,18 @@
       "checkedAt": "2026-11-30",
       "stableTag": null,
       "releases": []
+    },
+    "design-ex": {
+      "status": "checked",
+      "checkedAt": "2026-11-30",
+      "stableTag": null,
+      "releases": []
+    },
+    "execvori-ex": {
+      "status": "checked",
+      "checkedAt": "2026-11-30",
+      "stableTag": null,
+      "releases": []
     }
   }
 }

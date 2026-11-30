@@ -7,3 +7,7 @@ Snapshot date: 2026-11-30. A stable-tag fallback may use the newest stable recor
 Run `npm run test` for release normalization tests and static route generation. Re-run sync before deployment and review the data diff. Changes to factual release data do not change the locked visual design.
 
 Follow-up snapshot (2026-11-30, live run on Tokyo): 49 releases and 171 recognized files. The download page prefers stable releases; for products without a stable release, it offers the latest published preview with a clear preview label. Version history initially includes previews for preview-only products. No fabricated package URLs.
+
+## Catalog expansion
+
+Design EX and Execvori EX are included in the current twelve-product catalog. No official releases were found for either in the live 2026-11-30 snapshot. Design EX guide links target the pinned development commit; Execvori EX links reflect the service and CLI scope. Existing release history is retained.

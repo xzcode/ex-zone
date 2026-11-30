@@ -21,7 +21,7 @@ npm run build
 npm run dev
 ```
 
-静态构建生成 144 条多语言路由、原始品牌图标与 Pagefind 搜索索引。`npm run sync:releases` 更新 GitHub 发布快照；`npm run build:refresh` 先更新再构建，常规构建使用仓库内快照，不需要实时 GitHub API。禁止提交令牌。
+静态构建生成 168 条多语言路由、原始品牌图标与 Pagefind 搜索索引。`npm run sync:releases` 更新 GitHub 发布快照；`npm run build:refresh` 先更新再构建，常规构建使用仓库内快照，不需要实时 GitHub API。禁止提交令牌。
 
 ## 状态
 
