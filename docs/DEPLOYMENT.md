@@ -51,3 +51,10 @@ The final static build on Node 24 generated 144 HTML pages and 480 asset files, 
 The site now builds 177 localized routes, a custom 404, Pagefind indexes, and a sitemap. The static assets folder is dist/. Robots and X-Robots-Tag intentionally disable indexing; do not remove those safeguards before explicit launch approval. Cloudflare Workers static assets supports the public/_headers rules, copied into dist/_headers. The local Wrangler dry-run accepted 594 static assets. See the official [static asset headers documentation](https://developers.cloudflare.com/workers/static-assets/headers/) and [Git build configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/).
 
 The owner still needs to authorize the Cloudflare GitHub connection, review the legal/privacy text and screenshot/version evidence, create a non-production preview, verify actual HTTPS and headers, and separately approve domain/indexing activation. No account token or domain setting is included in Git.
+
+
+## Cloudflare dependency installation fix — 2026-12-01
+
+The initial Cloudflare deployment failed at npm clean-install with ENOTFOUND mirrors.tencentyun.com. The existing lockfile contained 424 tarball URLs pointing to the Tencent Cloud internal mirror. All 424 resolved URLs now use https://registry.npmjs.org/ and the repository .npmrc explicitly selects the public npm registry. Package versions, integrity hashes and other dependency metadata are unchanged.
+
+Validated on Node 24.22.3 / npm 11.19.1 with a fresh empty npm cache: npm ci downloaded and installed 267 packages, all six release tests passed, and all 177 localized pages, sitemap and Pagefind indexes built successfully. Cloudflare's actual hosted deployment must be retried on the new commit. Its npm version in the failed log was 10.9.2; no account configuration, DNS, indexing or billing changes were made.
