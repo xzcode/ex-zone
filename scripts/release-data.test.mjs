@@ -16,3 +16,15 @@ test('renamed repositories retain stable product IDs and validate current URLs',
  assert.equal(result.id,'execvori-ex');assert.equal(result.files.length,1);
  assert.equal(normalize('execvori-ex',{...release,html_url:'https://github.com/xzcode/unrelated/releases/tag/v1'}),null);
 });
+
+test('N2 current repository links match six verified moves; seven legacy repositories stay stable',()=>{
+ const moves={'shell-ex':'ex-shell','db-ex':'ex-db','toolbox-ex':'ex-toolbox','office-ex':'ex-office','design-ex':'ex-design','execvori-ex':'ex-pilot'};
+ for(const id of PRODUCTS)assert.equal(repositorySlug(id),moves[id]||id);
+ assert.equal(repositorySlug('network-core-ex'),'network-core-ex');
+ for(const id of ['office-ex','design-ex']){
+  const prefix='https://github.com/xzcode/'+moves[id]+'/releases/';
+  const release={...r,html_url:prefix+'tag/v1',assets:[{name:'app-x64.exe',size:2000,browser_download_url:prefix+'download/v1/app-x64.exe'}]};
+  const result=normalize(id,release);
+  assert.equal(result.id,id);assert.equal(result.files.length,1);
+ }
+});
