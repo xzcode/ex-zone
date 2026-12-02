@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {normalize,PRODUCTS,mergeProduct,repositorySlug} from './release-data.mjs';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {normalize,PRODUCTS,mergeProduct,repositorySlug,repositoryReleaseApi,REPOSITORY_IDS,TARGET_REPOSITORY_SLUGS} from './release-data.mjs';
 const p='shell-ex',url='https://github.com/xzcode/ex-shell/releases/';
 const r={tag_name:'v1',published_at:'2026-11-30T00:00:00Z',html_url:url+'tag/v1',prerelease:false,assets:[{name:'Shell_arm64.dmg',size:1024,browser_download_url:url+'download/v1/Shell_arm64.dmg'},{name:'Shell_x64.exe',size:2000,browser_download_url:url+'download/v1/Shell_x64.exe'},{name:'source.tar.gz',size:20,browser_download_url:url+'download/v1/source.tar.gz'},{name:'malicious.exe',size:20,browser_download_url:'https://evil.example/file'}]};
 test('official assets, architecture and source exclusion',()=>{const x=normalize(p,r);assert.equal(x.files.length,2);assert.deepEqual(x.files[0].slice(2,4),['macOS','Apple Silicon']);assert.equal(x.files[1][4],r.assets[1].browser_download_url)});
@@ -17,14 +17,32 @@ test('renamed repositories retain stable product IDs and validate current URLs',
  assert.equal(normalize('execvori-ex',{...release,html_url:'https://github.com/xzcode/unrelated/releases/tag/v1'}),null);
 });
 
-test('N2 current repository links match six verified moves; seven legacy repositories stay stable',()=>{
- const moves={'shell-ex':'ex-shell','db-ex':'ex-db','toolbox-ex':'ex-toolbox','office-ex':'ex-office','design-ex':'ex-design','execvori-ex':'ex-pilot'};
+test('N2 current repository links match all thirteen verified moves',()=>{
+ const moves={"shell-ex":"ex-shell","db-ex":"ex-db","toolbox-ex":"ex-toolbox","diff-ex":"ex-diff","cdc-ex":"ex-cdc","office-ex":"ex-office","mail-ex":"ex-mail","remote-ex":"ex-remote","network-ex":"ex-network","battle-ex":"ex-battle","design-ex":"ex-design","execvori-ex":"ex-pilot","network-core-ex":"ex-network-core"};
  for(const id of PRODUCTS)assert.equal(repositorySlug(id),moves[id]||id);
- assert.equal(repositorySlug('network-core-ex'),'network-core-ex');
+ assert.equal(repositorySlug('network-core-ex'),'ex-network-core');
  for(const id of ['office-ex','design-ex']){
   const prefix='https://github.com/xzcode/'+moves[id]+'/releases/';
   const release={...r,html_url:prefix+'tag/v1',assets:[{name:'app-x64.exe',size:2000,browser_download_url:prefix+'download/v1/app-x64.exe'}]};
   const result=normalize(id,release);
   assert.equal(result.id,id);assert.equal(result.files.length,1);
  }
+});
+
+test('immutable repository IDs and approved rename aliases survive concurrent moves',()=>{
+ assert.equal(new Set(Object.values(REPOSITORY_IDS)).size,PRODUCTS.length);
+ for(const id of PRODUCTS){
+  assert.match(REPOSITORY_IDS[id],/^\d+$/);
+  assert.equal(repositoryReleaseApi(id,'?per_page=30'),'https://api.github.com/repositories/'+REPOSITORY_IDS[id]+'/releases?per_page=30');
+  assert.equal(repositoryReleaseApi(id,'/latest'),'https://api.github.com/repositories/'+REPOSITORY_IDS[id]+'/releases/latest');
+  for(const slug of [id,TARGET_REPOSITORY_SLUGS[id]]){
+   const prefix='https://github.com/xzcode/'+slug+'/releases/';
+   const release={...r,html_url:prefix+'tag/v1',assets:[{name:'app-x64.exe',size:1024,browser_download_url:prefix+'download/v1/app-x64.exe'},{name:'bad.exe',size:1024,browser_download_url:'https://github.com/other/'+slug+'/releases/download/v1/bad.exe'}]};
+   const result=normalize(id,release);
+   assert.equal(result.id,id);assert.equal(result.files.length,1);
+   assert.equal(normalize(id,{...release,html_url:'https://github.com/xzcode/unregistered/releases/tag/v1'}),null);
+  }
+ }
+ assert.throws(()=>repositoryReleaseApi('unknown','/latest'));
+ assert.throws(()=>repositoryReleaseApi('shell-ex','/unexpected'));
 });

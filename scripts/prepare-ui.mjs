@@ -4,7 +4,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-import { PRODUCTS, REPOSITORY_MOVES } from './release-data.mjs';
+import { PRODUCTS, REPOSITORY_MOVES, PRODUCT_NAMES } from './release-data.mjs';
 const root = resolve(import.meta.dirname, '..');
 const read = (p) => readFile(resolve(root, p), 'utf8');
 const save = async (p, data) => { const file = resolve(root, p); await mkdir(dirname(file), { recursive:true }); await writeFile(file, data); };
@@ -61,7 +61,13 @@ assert.equal(releaseSnapshot.schema,1);
 assert.deepEqual(Object.keys(releaseSnapshot.products).sort(), [...ids].sort());
 const latest=Object.fromEntries(ids.flatMap(id=>{const p=releaseSnapshot.products[id];const r=p.releases.find(x=>!x.pre&&x.tag===p.stableTag);return r?[[id,r]]:[]}));
 const history=ids.flatMap(id=>releaseSnapshot.products[id].releases).sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
-let runtime = app.replace(/^const latest=.*$/m,'const latest='+JSON.stringify(latest)+';').replace(/^const history=.*$/m,'const history='+JSON.stringify(history)+';');
+// Rename only the prototype display text before inserting live release records.
+let namedApp=app;
+for (const [id,name] of Object.entries(PRODUCT_NAMES)) {
+  const legacy=id==='execvori-ex'?'Execvori EX':name.slice(3)+' EX';
+  namedApp=namedApp.replaceAll(legacy,name);
+}
+let runtime = namedApp.replace(/^const latest=.*$/m,'const latest='+JSON.stringify(latest)+';').replace(/^const history=.*$/m,'const history='+JSON.stringify(history)+';');
 const extraTuples=extra.map(({id,name,cat,en,zh,long,longzh})=>[id,name,cat,en,zh,long,longzh]);
 runtime=replace(runtime,'].map(([id,name,cat,en,zh,long,longzh])',','+extraTuples.map(x=>JSON.stringify(x)).join(',\n')+'\n].map(([id,name,cat,en,zh,long,longzh])');
 runtime = replace(runtime,"[products[1],products[0]].map(releaseCard)","products.filter(p=>latest[p.id]).sort((a,b)=>latest[b.id].publishedAt.localeCompare(latest[a.id].publishedAt)).slice(0,2).map(releaseCard)");
@@ -70,7 +76,7 @@ runtime = replace(runtime,"2026-11-30 官方 GitHub 发布快照。",releaseSnap
 runtime = replace(runtime,"Preview uses verified release links from 30 Nov 2026. It is not a live release service; supported systems and file availability follow each repository.","Release snapshot checked "+releaseSnapshot.checkedAt+". If synchronization is unavailable, last-known records may be retained. Check GitHub for current availability.");
 runtime = replace(runtime,"预览使用 2026-11-30 核对的发布链接，并非实时发布服务；支持的系统及文件以各仓库为准。",releaseSnapshot.checkedAt+" 发布数据快照；同步失败时可能保留上次记录，实际版本及安装包以 GitHub 为准。");
 runtime = replace(runtime,"Snapshot · 2026-11-30","Snapshot · "+releaseSnapshot.checkedAt);
-runtime = replace(runtime,"快照 · 2026-11-30","快照 · "+releaseSnapshot.checkedAt);
+runtime = replace(runtime,"'快照 · 2026-11-30'","'快照 · "+releaseSnapshot.checkedAt+"'");
 runtime = replace(runtime,"files.map(([file,bytes,os,arch])","files.map(([file,bytes,os,arch,url])");
 runtime = replace(runtime,"source+'/download/'+r.tag+'/'+encodeURIComponent(file)","url");
 runtime = replace(runtime,"['All','Windows','macOS','Linux'].map","['All','Windows','macOS','Linux',...(r?.files.some(f=>f[2]==='Android')?['Android']:[])].map");
@@ -125,6 +131,8 @@ runtime=replace(runtime,"const views={home,products:catalog,product:detail,downl
 // Keep locked HTML and stable route keys; use verified current GitHub slugs for live links.
 runtime = runtime.replaceAll('GH+p.id','GH+repositorySlug(p.id)').replaceAll('xzcode/\${p.id}','xzcode/\${repositorySlug(p.id)}');
 runtime = 'const repositoryMoves='+JSON.stringify(REPOSITORY_MOVES)+';\nconst repositorySlug=id=>repositoryMoves[id]||id;\n'+runtime;
+// N2: use the confirmed current library repository.
+runtime=runtime.replaceAll("GH+'network-core-ex'","GH+repositorySlug('network-core-ex')");
 await save('public/ui/runtime.js', runtime);
 const common = ['home','products','downloads','docs','changelog','developers','about','preferences','privacy','licenses','terms'].map(route=>({route,product:'db-ex',suffix:route==='home'?'':route}));
 const details = ids.flatMap(product=>[{route:'product',product,suffix:'products/'+product},{route:'versions',product,suffix:'products/'+product+'/versions'},{route:'downloads',product,suffix:'downloads/'+product},{route:'docs',product,suffix:'docs/'+product}]);

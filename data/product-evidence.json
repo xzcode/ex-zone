@@ -1,6 +1,6 @@
 {
   "shell-ex": {
-    "name": "Shell EX",
+    "name": "EX Shell",
     "license": {
       "code": "restricted",
       "en": "All rights reserved",
@@ -24,7 +24,7 @@
     }
   },
   "db-ex": {
-    "name": "DB EX",
+    "name": "EX DB",
     "license": {
       "code": "not-specified",
       "en": "No top-level license found",
@@ -36,7 +36,7 @@
     }
   },
   "toolbox-ex": {
-    "name": "Toolbox EX",
+    "name": "EX Toolbox",
     "license": {
       "code": "MIT",
       "en": "MIT",
@@ -48,7 +48,7 @@
     }
   },
   "diff-ex": {
-    "name": "Diff EX",
+    "name": "EX Diff",
     "license": {
       "code": "Apache-2.0",
       "en": "Apache-2.0",
@@ -72,7 +72,7 @@
     }
   },
   "cdc-ex": {
-    "name": "CDC EX",
+    "name": "EX CDC",
     "license": {
       "code": "not-specified",
       "en": "No top-level license found",
@@ -96,7 +96,7 @@
     }
   },
   "office-ex": {
-    "name": "Office EX",
+    "name": "EX Office",
     "license": {
       "code": "MIT",
       "en": "MIT",
@@ -120,7 +120,7 @@
     }
   },
   "mail-ex": {
-    "name": "Mail EX",
+    "name": "EX Mail",
     "license": {
       "code": "MIT",
       "en": "MIT",
@@ -143,7 +143,7 @@
     }
   },
   "remote-ex": {
-    "name": "Remote EX",
+    "name": "EX Remote",
     "license": {
       "code": "not-specified",
       "en": "No top-level license found",
@@ -155,7 +155,7 @@
     }
   },
   "network-ex": {
-    "name": "Network EX",
+    "name": "EX Network",
     "license": {
       "code": "not-specified",
       "en": "No top-level license found",
@@ -167,7 +167,7 @@
     }
   },
   "battle-ex": {
-    "name": "Battle EX",
+    "name": "EX Battle",
     "license": {
       "code": "not-specified",
       "en": "No top-level license found",
@@ -179,7 +179,7 @@
     }
   },
   "design-ex": {
-    "name": "Design EX",
+    "name": "EX Design",
     "license": {
       "code": "Apache-2.0",
       "en": "Apache-2.0",

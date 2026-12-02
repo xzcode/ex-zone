@@ -16,3 +16,9 @@ Design EX and Execvori EX are included in the current twelve-product catalog. No
 ## Scheduled refresh
 
 .github/workflows/refresh-releases.yml schedules a strict verification every six hours (UTC), with manual dispatch. The job fails without replacing the existing snapshot if any product cannot be checked completely. It runs the normal release tests and static build, commits only changed snapshot data and uses an ordinary fast-forward push to master. Repository Actions and contents-write access are required. Live strict refresh was checked locally on all twelve repositories on 2026-11-30; the hosted workflow run has not yet been verified. Cloudflare auto-deployment remains conditional on the owner connecting the Git repository.
+
+## Repository rename resilience (2026-12-02)
+
+Release queries use the immutable numeric GitHub repository IDs registered by EX Brand N1 rather than mutable repository names. The sync still prohibits HTTP redirects and only accepts release and installer URLs under each product's registered legacy or approved target slug. Stable product keys, existing asset URLs, and localized website routes remain unchanged. Current direct repository links are updated only after the repository ID is independently verified. This prevents a concurrent in-place rename from causing the strict refresh to fail solely because the previous repository URL redirects. Unknown slugs are rejected rather than silently trusting arbitrary URLs.
+
+N2 completion: all thirteen canonical names were verified against the original GitHub repository IDs on 2026-12-02. Current product links and developer-library links now use the new names; website product labels use EX-first branding. Historical source links and public route keys remain valid. No release is created or renamed by this change.
