@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
-import { PRODUCTS, normalize, mergeProduct } from './release-data.mjs';
+import { PRODUCTS, normalize, mergeProduct, repositorySlug } from './release-data.mjs';
 const file=resolve('data/releases.json');
 let old={products:{}};
 try {old=JSON.parse(await readFile(file,'utf8'))} catch(e){if(e.code!=='ENOENT')throw e}
@@ -9,7 +9,7 @@ const next={schema:1,checkedAt,products:{}};
 const token=process.env.GITHUB_TOKEN;
 const headers={Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'EX-Zone-release-sync',...(token?{Authorization:'Bearer '+token}:{})};
 async function get(id,suffix){
-  const res=await fetch('https://api.github.com/repos/xzcode/'+id+'/releases'+suffix,{headers,signal:AbortSignal.timeout(15000),redirect:'error'});
+  const res=await fetch('https://api.github.com/repos/xzcode/'+repositorySlug(id)+'/releases'+suffix,{headers,signal:AbortSignal.timeout(15000),redirect:'error'});
   if(res.status===404&&suffix==='/latest')return null;
   if(!res.ok)throw Error('GitHub HTTP '+res.status);
   return res.json();

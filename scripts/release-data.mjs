@@ -1,7 +1,10 @@
 export const PRODUCTS=['shell-ex','db-ex','toolbox-ex','diff-ex','cdc-ex','office-ex','mail-ex','remote-ex','network-ex','battle-ex','design-ex','execvori-ex'];
+// Verified in-place repository moves. Product IDs and website paths stay stable.
+export const REPOSITORY_MOVES=Object.freeze({'shell-ex':'ex-shell','db-ex':'ex-db','toolbox-ex':'ex-toolbox','execvori-ex':'ex-pilot'});
+export const repositorySlug=id=>REPOSITORY_MOVES[id]||id;
 export function normalize(id,r){
   if(!r||r.draft||typeof r.tag_name!=='string'||!r.tag_name||r.tag_name.length>160||!r.published_at||!Number.isFinite(Date.parse(r.published_at)))return null;
-  const prefix='https://github.com/xzcode/'+id+'/releases/';
+  const prefix='https://github.com/xzcode/'+repositorySlug(id)+'/releases/';
   const valid=(url,kind)=>typeof url==='string'&&url.startsWith(prefix+kind+'/')&&!/[\x00-\x20"'<>\\]/.test(url);
   if(!valid(r.html_url,'tag'))return null;
   const files=[];

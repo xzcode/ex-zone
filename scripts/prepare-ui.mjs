@@ -4,7 +4,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-import { PRODUCTS } from './release-data.mjs';
+import { PRODUCTS, REPOSITORY_MOVES } from './release-data.mjs';
 const root = resolve(import.meta.dirname, '..');
 const read = (p) => readFile(resolve(root, p), 'utf8');
 const save = async (p, data) => { const file = resolve(root, p); await mkdir(dirname(file), { recursive:true }); await writeFile(file, data); };
@@ -122,6 +122,9 @@ runtime=replace(runtime,"The product artwork is from the locked brand asset kit.
 runtime=replace(runtime,"产品图标来自锁定品牌素材包。正式上线前补齐真实截图、详细功能清单及已验证的兼容信息。","产品图标采用锁定的 EX 品牌资源。已展示的界面截图为历史验收记录，不一定代表最新版本；当前兼容性请查看官方发布与文档。");
 runtime=replace(runtime,"<a href=\"#preferences\">${t('Appearance & language','外观与语言')}</a><a href=\"${GH}ex-zone\"","<a href=\"#preferences\">${t('Appearance & language','外观与语言')}</a><a href=\"#privacy\">${t('Privacy','隐私信息')}</a><a href=\"#licenses\">${t('Licenses','许可证')}</a><a href=\"#terms\">${t('Usage notice','使用说明')}</a><a href=\"${GH}ex-zone\"");
 runtime=replace(runtime,"const views={home,products:catalog,product:detail,downloads:download,versions,docs,changelog,developers,about,preferences};","const views={home,products:catalog,product:detail,downloads:download,versions,docs,changelog,developers,about,preferences,privacy,licenses,terms};");
+// Keep locked HTML and stable route keys; use verified current GitHub slugs for live links.
+runtime = runtime.replaceAll('GH+p.id','GH+repositorySlug(p.id)').replaceAll('xzcode/\${p.id}','xzcode/\${repositorySlug(p.id)}');
+runtime = 'const repositoryMoves='+JSON.stringify(REPOSITORY_MOVES)+';\nconst repositorySlug=id=>repositoryMoves[id]||id;\n'+runtime;
 await save('public/ui/runtime.js', runtime);
 const common = ['home','products','downloads','docs','changelog','developers','about','preferences','privacy','licenses','terms'].map(route=>({route,product:'db-ex',suffix:route==='home'?'':route}));
 const details = ids.flatMap(product=>[{route:'product',product,suffix:'products/'+product},{route:'versions',product,suffix:'products/'+product+'/versions'},{route:'downloads',product,suffix:'downloads/'+product},{route:'docs',product,suffix:'docs/'+product}]);

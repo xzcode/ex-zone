@@ -1,5 +1,5 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {normalize,PRODUCTS,mergeProduct} from './release-data.mjs';
-const p='shell-ex',url='https://github.com/xzcode/shell-ex/releases/';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {normalize,PRODUCTS,mergeProduct,repositorySlug} from './release-data.mjs';
+const p='shell-ex',url='https://github.com/xzcode/ex-shell/releases/';
 const r={tag_name:'v1',published_at:'2026-11-30T00:00:00Z',html_url:url+'tag/v1',prerelease:false,assets:[{name:'Shell_arm64.dmg',size:1024,browser_download_url:url+'download/v1/Shell_arm64.dmg'},{name:'Shell_x64.exe',size:2000,browser_download_url:url+'download/v1/Shell_x64.exe'},{name:'source.tar.gz',size:20,browser_download_url:url+'download/v1/source.tar.gz'},{name:'malicious.exe',size:20,browser_download_url:'https://evil.example/file'}]};
 test('official assets, architecture and source exclusion',()=>{const x=normalize(p,r);assert.equal(x.files.length,2);assert.deepEqual(x.files[0].slice(2,4),['macOS','Apple Silicon']);assert.equal(x.files[1][4],r.assets[1].browser_download_url)});
 test('drafts and untrusted sources are rejected',()=>{assert.equal(normalize(p,{...r,draft:true}),null);assert.equal(normalize(p,{...r,html_url:'https://example.com'}),null)});
@@ -7,3 +7,12 @@ test('missing publish date and unsupported package formats',()=>{assert.equal(no
 test('preserve prerelease flag',()=>{assert.equal(normalize(p,{...r,prerelease:true}).pre,true);assert.equal(PRODUCTS.length,12)});
 test('failed sync retains known releases',()=>{const a=normalize(p,r);const b=mergeProduct(p,[],null,{checkedAt:'2026-11-29',releases:[a]},{listOk:false,latestOk:false,checkedAt:'2026-11-30'});assert.equal(b.status,'stale');assert.equal(b.checkedAt,'2026-11-29');assert.equal(b.stableTag,'v1');assert.deepEqual(b.releases,[a])});
 test('preview-only product has no stable version',()=>{const a=normalize(p,{...r,prerelease:true});const b=mergeProduct(p,[a],null,null,{listOk:true,latestOk:true,checkedAt:'2026-11-30'});assert.equal(b.status,'checked');assert.equal(b.stableTag,null);assert.equal(b.releases.length,1)});
+
+test('renamed repositories retain stable product IDs and validate current URLs',()=>{
+ assert.equal(repositorySlug('execvori-ex'),'ex-pilot');
+ const canonical='https://github.com/xzcode/ex-pilot/releases/';
+ const release={...r,html_url:canonical+'tag/v1',assets:[{name:'pilot-x64.exe',size:2000,browser_download_url:canonical+'download/v1/pilot-x64.exe'}]};
+ const result=normalize('execvori-ex',release);
+ assert.equal(result.id,'execvori-ex');assert.equal(result.files.length,1);
+ assert.equal(normalize('execvori-ex',{...release,html_url:'https://github.com/xzcode/unrelated/releases/tag/v1'}),null);
+});
