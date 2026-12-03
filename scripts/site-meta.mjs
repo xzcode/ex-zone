@@ -30,5 +30,5 @@ export function metadata(page){
   '探索 EX 系列軟體、官方倉庫、已核對的發布連結與產品文件。'
  ][langIndex];
  const subject=name?name+' — '+titleByRoute[page.route][langIndex]+'. ':'';
- return {title,description:subject+description,url:canonical(page.path,page.lang),alternates:LANGS.map(lang=>({lang,url:canonical(page.path,lang)})),image:new URL(name?(repositorySlug(page.product)==='ex-diff'?'/brand/v2.3/ex-diff.png':'/brand/v2.1/'+repositorySlug(page.product)+'.png'):'/brand/v2.2/ex-zone-social.png',SITE).href};
+ return {title,description:subject+description,url:canonical(page.path,page.lang),alternates:LANGS.map(lang=>({lang,url:canonical(page.path,lang)})),image:new URL(name?(repositorySlug(page.product)==='ex-diff'?'/brand/v2.4/ex-diff.png':'/brand/v2.1/'+repositorySlug(page.product)+'.png'):'/brand/v2.2/ex-zone-social.png',SITE).href};
 }
