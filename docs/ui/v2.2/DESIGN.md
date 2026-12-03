@@ -35,3 +35,7 @@ indexes; 31 Chromium desktop/mobile visits and assertions for search, download
 filter, all three locales, default light, persisted theme choices, mobile
 overflow, actual image loading, and logo aspect ratio. Zero browser console
 or resource errors in the smoke suite.
+
+### EX Diff product icon revision 2.3 (2026-12-03)
+
+The owner approved the glossy blue-violet opposing-arrow tile with the upper-right EX badge. Only EX Diff uses the new verified source-derived exports under public/brand/v2.3, including its product/social metadata. See the EX Brand archive commit in that directory's manifest. All other V2.1 product assets and the V2.2 master remain unchanged.

@@ -61,6 +61,12 @@ for(const [name,digest] of Object.entries(masterV22.files)){
  assert(/^[a-z0-9.-]+$/.test(name),name);
  assert.equal(sha(await readFile(resolve(root,'public/brand/v2.2',name))),digest,'V2.2 logo checksum '+name);
 }
+const diffV23=JSON.parse(await read('public/brand/v2.3/manifest.json'));
+assert.equal(diffV23.product,'ex-diff');
+assert.deepEqual(Object.keys(diffV23.files).sort(),['ex-diff.png','ex-diff.webp']);
+for(const [name,digest] of Object.entries(diffV23.files)){
+ assert.equal(sha(await readFile(resolve(root,'public/brand/v2.3',name))),digest,'EX Diff V2.3 checksum '+name);
+}
 await save('public/ui/style.css', css+'\n'+await read('scripts/ui-v2.css')+'\n'+await read('scripts/ui-bright.css'));
 await save('public/ui/traditional.js', trad);
 const replace = (s, from, to) => { assert(s.includes(from), `Migration anchor missing: ${from.slice(0,80)}`); return s.replace(from,to); };
@@ -145,7 +151,7 @@ runtime = 'const repositoryMoves='+JSON.stringify(REPOSITORY_MOVES)+';\nconst re
 // N2: use the confirmed current library repository.
 runtime=runtime.replaceAll("GH+'network-core-ex'","GH+repositorySlug('network-core-ex')");
 // UI V2 uses reviewed web exports; stable product keys remain unchanged.
-runtime=replace(runtime,"const asset=n=>'/ui/assets/'+n;","const asset=n=>{const k=n.replace(/\\.png$/,'');if(k==='ex-dark'||k==='ex-light')return '/brand/v2.2/ex-master-tile.webp';if(k==='ex-zone')return '/brand/v2.2/ex-zone-social.png';if(k==='favicon-32')return '/brand/v2.2/icon-32.png';const mapped=repositorySlug(k);return brandProductIds.includes(mapped)?'/brand/v2.1/'+mapped+'.webp':'/ui/assets/'+n;};");
+runtime=replace(runtime,"const asset=n=>'/ui/assets/'+n;","const asset=n=>{const k=n.replace(/\\.png$/,'');if(k==='ex-dark'||k==='ex-light')return '/brand/v2.2/ex-master-tile.webp';if(k==='ex-zone')return '/brand/v2.2/ex-zone-social.png';if(k==='favicon-32')return '/brand/v2.2/icon-32.png';const mapped=repositorySlug(k);if(mapped==='ex-diff')return '/brand/v2.3/ex-diff.webp';return brandProductIds.includes(mapped)?'/brand/v2.1/'+mapped+'.webp':'/ui/assets/'+n;};");
 runtime='const brandProductIds='+JSON.stringify(Object.keys(brandV2.files).filter(n=>n.endsWith('.webp')&&n!=='ex-master.webp').map(n=>n.slice(0,-5)))+';\n'+runtime;
 runtime=runtime.replaceAll('DESIGN PREVIEW · BRAND V1.0','EX SERIES · BRAND V2.1').replaceAll('设计预览 · 品牌 V1.0','EX 系列 · 品牌 V2.1').replaceAll('EX Series V1.0 identity system','EX Series identity system').replaceAll('EX 系列 V1.0 品牌规范','EX 系列品牌规范');
 runtime=replace(runtime,'const views={home,products:catalog,','const views={home:homeV2,products:catalog,');

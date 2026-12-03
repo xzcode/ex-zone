@@ -1,0 +1,12 @@
+{
+  "revision": "2.3",
+  "product": "ex-diff",
+  "archive_repository": "xzcode/ex-brand",
+  "archive_commit": "9f7612b8f5135e22695a854dd73cdcf3f0cf832e",
+  "archive_directory": "design/v2.0/products/ex-diff/v2.3",
+  "source_sha256": "622a733f5003f1c2765edc5c32f8a25db1b4f12c271599dc88b25c75a59823e2",
+  "files": {
+    "ex-diff.png": "b47680ab1639cb81698cebc283ccc022cad5b81d0beecebf46c347b572166a22",
+    "ex-diff.webp": "6d067586470e840173dfd9acc40f0a1d4ddd5a402f0b619461af17d927fd2e22"
+  }
+}
