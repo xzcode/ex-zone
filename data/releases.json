@@ -2028,6 +2028,44 @@
       "releases": [
         {
           "id": "remote-ex",
+          "tag": "v0.1.0-alpha.3",
+          "date": "2026-12-03",
+          "publishedAt": "2026-12-03T06:23:24Z",
+          "pre": true,
+          "url": "https://github.com/xzcode/ex-remote/releases/tag/v0.1.0-alpha.3",
+          "files": [
+            [
+              "EX-Remote-v0.1.0-alpha.3-Linux-x64.deb",
+              26645710,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-remote/releases/download/v0.1.0-alpha.3/EX-Remote-v0.1.0-alpha.3-Linux-x64.deb"
+            ],
+            [
+              "EX-Remote-v0.1.0-alpha.3-macOS-arm64.dmg",
+              20621338,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-remote/releases/download/v0.1.0-alpha.3/EX-Remote-v0.1.0-alpha.3-macOS-arm64.dmg"
+            ],
+            [
+              "EX-Remote-v0.1.0-alpha.3-Windows-x64-Setup.exe",
+              8551705,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-remote/releases/download/v0.1.0-alpha.3/EX-Remote-v0.1.0-alpha.3-Windows-x64-Setup.exe"
+            ],
+            [
+              "EX-Remote-v0.1.0-alpha.3-Windows-x64.zip",
+              17070907,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-remote/releases/download/v0.1.0-alpha.3/EX-Remote-v0.1.0-alpha.3-Windows-x64.zip"
+            ]
+          ]
+        },
+        {
+          "id": "remote-ex",
           "tag": "v0.1.0-alpha.2",
           "date": "2026-11-26",
           "publishedAt": "2026-11-26T06:32:30Z",

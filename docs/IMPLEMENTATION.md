@@ -54,3 +54,11 @@ Validation of the expanded catalog: cached clean npm ci, six release unit tests,
 - Added the repository workflow for scheduled release refresh at minute 23 every six hours (UTC), plus manual dispatch. A strict refresh preserves the old snapshot on incomplete synchronization; a successful refresh must pass test and build before committing changed data. Workflow requires repository Actions enabled, contents write permission, and normal fast-forward push. The strict live refresh was exercised successfully for all twelve products; hosted workflow execution is separately pending.
 
 Validation: Node 24.22.3, six release tests passed, 177 localized routes and all internal links resolved. Astro generated 178 HTML files including the 404 page; Pagefind indexed 177 pages, three languages, 4842 words. All canonical/alternate metadata, sitemap count, preview guards and 404 checks passed. Chromium browser smoke with the actual static header values applied locally covered 13 original desktop routes and eight mobile routes, plus 72 product detail and 18 legal-information route visits across the three languages and two viewport widths. Historical screenshot display, missing-capture fallback, source and license links, catalog and downloads, history filtering, saved preferences, mobile menu and Pagefind search (seven matches for database) passed; zero recorded JS/CSP errors. Wrangler dry-run processed 594 static assets. No Cloudflare production preview, physical device suite, legal sign-off or release binary installation was claimed.
+
+
+## Current release synchronization policy (2026-12-03)
+
+Supersedes the earlier M5 scheduled refresh and notification design. Production
+npm run build verifies all thirteen product repositories before compiling.
+npm run build:static is the offline build. The scheduled and reusable notification
+workflows are removed. See RELEASE_DATA.md for strict failure behavior.

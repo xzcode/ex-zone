@@ -26,10 +26,16 @@ if(process.argv.includes('--require-complete')){
   const failed=PRODUCTS.filter(id=>next.products[id].status!=='checked');
   if(failed.length)throw Error('Incomplete refresh; existing snapshot preserved: '+failed.join(', '));
 }
-if(!snapshotChanged(old,next)){
-  console.log('Verified release data; published snapshot is unchanged (observation dates ignored).');
+// A requested deployment build records its actual successful verification date.
+// A standalone content-only check can still preserve unchanged files byte-for-byte.
+const contentChanged=snapshotChanged(old,next);
+const refreshDate=process.argv.includes('--refresh-check-date') &&
+  (old.checkedAt!==next.checkedAt || PRODUCTS.some(id=>old.products?.[id]?.checkedAt!==next.products[id].checkedAt));
+if(!contentChanged&&!refreshDate){
+  console.log('All release data verified; snapshot is unchanged.');
 } else {
-await mkdir(dirname(file),{recursive:true});
-await writeFile(file+'.tmp',JSON.stringify(next,null,2)+'\n');await rename(file+'.tmp',file);
-  console.log('Release content changed; wrote verified snapshot.');
+  await mkdir(dirname(file),{recursive:true});
+  await writeFile(file+'.tmp',JSON.stringify(next,null,2)+'\n');
+  await rename(file+'.tmp',file);
+  console.log(contentChanged?'Release content changed; wrote verified snapshot.':'Release content unchanged; updated successful verification date.');
 }

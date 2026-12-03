@@ -21,7 +21,7 @@ npm run build
 npm run dev
 ```
 
-The static build produces 168 localized routes, uses the locked original product icons, and generates a Pagefind search index. `npm run sync:releases` refreshes the GitHub release snapshot; `npm run build:refresh` refreshes and builds. Ordinary builds use the checked-in snapshot. Do not commit tokens.
+The site builds 195 localized routes and a Pagefind search index. Every `npm run build` strictly refreshes release information from all registered public product repositories before generating the site. For offline development and tests, use `npm run build:static` with the existing snapshot. The `build:refresh` alias remains compatible. No scheduled or cross-repository release notification workflow is enabled. Do not commit tokens.
 
 ## Status
 

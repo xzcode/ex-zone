@@ -15,7 +15,7 @@ The first release links to GitHub Releases instead of uploading large binary fil
 - Deploy command: npx wrangler deploy
 - Static assets directory: ./dist
 
-Node.js 24 is selected and the actual npm lockfile is committed. Use npm ci. The tested static build and Wrangler dry-run passed; build:refresh is an optional refresh-and-build command. Configure Wrangler to serve static assets only (no main script required for a fully prerendered site). Verify current Cloudflare limits and account configuration before launch.
+Node.js 24 is selected and the actual npm lockfile is committed. Use npm ci. The production build command now strictly refreshes every registered product release before compiling. build:static is the offline development/verification command; build:refresh is a compatibility alias for the production build. Configure Wrangler to serve static assets only (no main script required for a fully prerendered site). Verify current Cloudflare limits and account configuration before launch.
 
 ## Cloudflare dashboard steps (after the scaffold is pushed)
 
@@ -58,3 +58,26 @@ The owner still needs to authorize the Cloudflare GitHub connection, review the 
 The initial Cloudflare deployment failed at npm clean-install with ENOTFOUND mirrors.tencentyun.com. The existing lockfile contained 424 tarball URLs pointing to the Tencent Cloud internal mirror. All 424 resolved URLs now use https://registry.npmjs.org/ and the repository .npmrc explicitly selects the public npm registry. Package versions, integrity hashes and other dependency metadata are unchanged.
 
 Validated on Node 24.22.3 / npm 11.19.1 with a fresh empty npm cache: npm ci downloaded and installed 267 packages, all six release tests passed, and all 177 localized pages, sitemap and Pagefind indexes built successfully. Cloudflare's actual hosted deployment must be retried on the new commit. Its npm version in the failed log was 10.9.2; no account configuration, DNS, indexing or billing changes were made.
+
+
+## Release refresh at website build time (2026-12-03)
+
+The owner chose to refresh product versions only as part of an explicitly initiated
+website build. The existing Cloudflare Build command remains npm run build; the
+Deploy command remains npx wrangler deploy. Every invocation of the production
+build refreshes all thirteen registered product repositories before generating
+static pages, download listings, version histories and search indexes. This also
+applies to a website build triggered by an ordinary ex-zone Git commit under the
+existing Cloudflare Git integration. Publishing a release in a product repository
+does not itself trigger a website deployment.
+
+The former scheduled refresh and reusable cross-repository notification workflows
+have been removed. No new GitHub token, repository secret, server, paid service,
+or Cloudflare deploy hook is needed. Public API calls are unauthenticated by
+default; an optional GITHUB_TOKEN is still supported by the script if already
+configured in the environment. GitHub API failures, including rate limits, stop
+the production build rather than silently publishing an older snapshot. A failed
+build does not replace the previous successful deployment. The refreshed JSON
+exists in the build workspace and is not automatically committed to GitHub.
+
+Use npm run build:static for offline local development only. See RELEASE_DATA.md.
