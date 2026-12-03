@@ -11,10 +11,11 @@
     "dev": "npm run prepare:ui && astro dev",
     "build": "npm run prepare:ui && astro build && pagefind --site dist && node scripts/generate-sitemap.mjs && node scripts/check-dist.mjs",
     "preview": "astro preview",
-    "test": "npm run test:releases && npm run prepare:ui",
+    "test": "npm run test:releases && npm run test:locale && npm run prepare:ui",
     "sync:releases": "node scripts/sync-releases.mjs",
     "test:releases": "node --test scripts/release-data.test.mjs",
-    "build:refresh": "npm run sync:releases && npm run build"
+    "build:refresh": "npm run sync:releases && npm run build",
+    "test:locale": "node --test scripts/locale.test.mjs"
   },
   "dependencies": {
     "astro": "7.4.13"

@@ -152,7 +152,9 @@ runtime=replace(runtime,'const views={home,products:catalog,','const views={home
 runtime=replace(runtime,'const views={home:homeV2,',await read('scripts/runtime-v2.js')+'\nconst views={home:homeV2,');
 runtime=replace(runtime,'product:detail,downloads:download,','product:detailV2,downloads:download,');
 runtime=replace(runtime,'let links=navs().map(',"let links=[['home',t('Home','首页')],...navs(),['about',t('About','关于')]].map(");
-runtime=replace(runtime,'<div class="tools"><a class="iconlink"','<div class="tools">\${v2HeaderSearch()}<a class="iconlink"');
+runtime=replace(runtime,
+  '<div class="tools"><a class="iconlink" href="${GH}" title="GitHub" target="_blank" rel="noopener noreferrer">${icon(\'github\')}</a>',
+  '<div class="tools">${v2HeaderSearch()}');
 runtime=runtime.replace("theme=store.get('ex-theme')||'system'","theme=store.get('ex-theme')||'light'");
 runtime=runtime.replace("EX SERIES / V1.0","EX SERIES / V2.2");
 runtime=runtime.replaceAll("BRAND V2.1","BRAND V2.2").replaceAll("品牌 V2.1","品牌 V2.2");
@@ -162,6 +164,12 @@ runtime=replace(runtime,"['changelog',t('Changelog','更新日志')]","['blog',t
 runtime=replace(runtime,'downloads:download,versions,docs,changelog,','downloads:downloadOverviewV22,versions,docs:docsOverviewV22,changelog,blog:brightBlog,search:brightSearch,');
 runtime=replace(runtime,"routePath(route,['product','versions','docs','downloads'].includes(route)?id:undefined,v)","routePath(route,['product','versions','docs','downloads'].includes(route)&&document.documentElement.dataset.overview!=='true'?id:undefined,v)");
 runtime=replace(runtime,"aria-label=\"Mobile navigation\">${links}","aria-label=\"Mobile navigation\">${links}<a href=\"#search\">${t('Search EX Series','搜索 EX 系列')}</a>");
+runtime=replace(runtime,"select('language',lang,[['en','EN'],['zh-CN','简体中文'],['zh-TW','繁體中文']])","headerSelect('language',siteLanguageMode(),siteLanguageOptions())");
+runtime=replace(runtime,"select('theme',theme,[","headerSelect('theme',theme,[");
+runtime=replace(runtime,"if(!['en','zh-CN','zh-TW'].includes(v))return;store.set('ex-lang',v);window.location.assign(routePath(route,['product','versions','docs','downloads'].includes(route)&&document.documentElement.dataset.overview!=='true'?id:undefined,v));return","changeSiteLanguage(v);return");
+runtime=replace(runtime,"English is the default. Your preference is stored on this device.","Follow your browser language automatically, or choose a language to keep on this device.");
+runtime=replace(runtime,"默认英文，语言偏好保存在本设备。","自动跟随浏览器语言，也可以手动选择语言并保存到本设备。");
+runtime=replace(runtime,"[['en','English'],['zh-CN','简体中文'],['zh-TW','繁體中文']].map(([v,l])=>`<button class=\"filter ${v===lang?'active':''}\" data-action=\"set-lang\"","[['auto',t('Follow browser','跟随浏览器')],['en','English'],['zh-CN','简体中文'],['zh-TW','繁體中文']].map(([v,l])=>`<button class=\"filter ${v===siteLanguageMode()?'active':''}\" data-action=\"set-lang\"");
 await save('public/ui/runtime.js', runtime);
 const common = ['home','products','downloads','docs','changelog','blog','search','developers','about','preferences','privacy','licenses','terms'].map(route=>({route,product:'db-ex',suffix:route==='home'?'':route}));
 const details = ids.flatMap(product=>[{route:'product',product,suffix:'products/'+product},{route:'versions',product,suffix:'products/'+product+'/versions'},{route:'downloads',product,suffix:'downloads/'+product},{route:'docs',product,suffix:'docs/'+product}]);

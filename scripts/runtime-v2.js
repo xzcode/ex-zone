@@ -57,3 +57,26 @@ function docsOverviewV22(){
  if(document.documentElement.dataset.overview!=='true')return docs();
  return head(t('Documentation','使用文档'),t('Guides, setup instructions and verified product resources.','使用指南、安装说明及已核验产品资源。'),t('DOCS','文档'))+'<div class="wrap bodypad"><div class="doclayout">'+sidebar('docs','',t('Product guides','产品指南'))+'<article class="panel"><div class="toolbar" data-pagefind-ignore><input type="search" class="search" data-doc-search aria-label="'+esc(t('Search EX Zone','搜索 EX Zone'))+'" placeholder="'+esc(t('Search documentation…','搜索文档…'))+'"><div id="doc-search-status" role="status" aria-live="polite"></div></div><div id="doc-search-results" data-pagefind-ignore></div><h2>'+t('Getting started','快速开始')+'</h2><p>'+t('Choose an EX product, review its official requirements and select a verified installation package.','选择 EX 产品，了解官方环境要求，选择已核验安装包。')+'</p><div class="docblocks"><a href="#downloads">'+t('Installation packages','下载安装')+'<span>'+t('Browse official releases','浏览官方发布')+'</span></a><a href="#developers">'+t('Developer resources','开发者资源')+'<span>'+t('Repositories and shared libraries','仓库及公共库')+'</span></a></div><h2 class="docs-overview-title">'+t('Product documentation','产品文档')+'</h2><div class="docs-overview-grid">'+products.map(p=>'<a class="doc-product" href="#docs/'+p.id+'">'+picture(p.id)+'<span><strong>'+esc(p.name)+'</strong><small>'+esc(t(p.en,p.zh))+'</small></span>'+icon('arrow')+'</a>').join('')+'</div></article><aside class="side"><h3>'+t('Quick links','快捷入口')+'</h3><a href="#downloads">'+t('Download Center','下载中心')+'</a><a href="#products">'+t('All products','全部产品')+'</a><a href="#changelog">'+t('Release history','发布记录')+'</a><a href="#licenses">'+t('Licenses','许可证')+'</a></aside></div></div>';
 }
+
+
+// Accessible native selects with a custom, non-interactive arrow.
+function siteLanguageMode(){
+ const saved=window.EXLocale?.preference()||store.get('ex-lang');
+ return ['en','zh-CN','zh-TW'].includes(saved)?saved:'auto';
+}
+function siteLanguageOptions(){
+ const resolved=lang==='zh-CN'?'简体':lang==='zh-TW'?'繁體':'EN';
+ return [['auto',t('Auto','自动')+' · '+resolved],['en','EN'],['zh-CN','简体中文'],['zh-TW','繁體中文']];
+}
+function headerSelect(name,value,opts){
+ const label=name==='language'?t('Language','语言'):t('Theme','主题');
+ return '<span class="header-select header-select-'+esc(name)+'"><select class="select" data-action="'+esc(name)+'" aria-label="'+esc(label)+'">'+opts.map(([v,l])=>'<option value="'+esc(v)+'" '+(v===value?'selected':'')+'>'+esc(l)+'</option>').join('')+'</select><svg class="header-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></span>';
+}
+function changeSiteLanguage(value){
+ if(!['auto','en','zh-CN','zh-TW'].includes(value))return;
+ if(window.EXLocale){window.EXLocale.setPreference(value);return;}
+ // Graceful fallback if the early locale script failed to load.
+ store.set('ex-lang',value);
+ const locale=value==='auto'?lang:value;
+ window.location.assign(routePath(route,['product','versions','docs','downloads'].includes(route)&&document.documentElement.dataset.overview!=='true'?id:undefined,locale));
+}
