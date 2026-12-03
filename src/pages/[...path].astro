@@ -8,7 +8,7 @@ const { page } = Astro.props;
 const meta=metadata(page);
 ---
 <!doctype html>
-<html lang={page.lang} data-theme="black" data-route={page.route} data-product={page.product}>
+<html lang={page.lang} data-theme="light" data-route={page.route} data-product={page.product} data-overview={String(page.overview)}>
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -26,8 +26,8 @@ const meta=metadata(page);
 <meta property="og:url" content={meta.url}/>
 <meta property="og:image" content={meta.image}/>
 <meta name="twitter:card" content="summary"/>
-<link rel="icon" href="/brand/v2.1/icon-32.png"/>
-<link rel="apple-touch-icon" href="/brand/v2.1/icon-180.png"/>
+<link rel="icon" href="/brand/v2.2/icon-32.png"/>
+<link rel="apple-touch-icon" href="/brand/v2.2/icon-180.png"/>
 <link rel="stylesheet" href="/ui/style.css"/>
 <script is:inline src="/ui-search/theme-init.js"></script>
 </head>
@@ -36,6 +36,6 @@ const meta=metadata(page);
 <div id="app" set:html={page.markup}/>
 <script is:inline src="/ui/traditional.js"></script>
 <script is:inline src="/ui/runtime.js" defer></script>
-{page.route === 'docs' && <script is:inline src="/ui-search/doc-search.js" defer></script>}
+{['docs','search'].includes(page.route) && <script is:inline src="/ui-search/doc-search.js" defer></script>}
 </body>
 </html>

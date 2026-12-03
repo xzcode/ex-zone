@@ -12,15 +12,17 @@
     },
     "screenshot": {
       "file": "/screenshots/shell-ex.png",
-      "sha256": "7c616ae8b072938fc8b2c9078f95edacf3df22a30920b0ae80a5dfcb0e536a0d",
-      "width": 1440,
-      "height": 900,
-      "en": "Historical v0.2 browser workbench preview",
-      "zh": "历史 v0.2 浏览器工作台预览",
-      "ref": "94e72dfbbba5a7b5c014e7943200655c508d748e",
-      "source": "https://github.com/xzcode/shell-ex/blob/94e72dfbbba5a7b5c014e7943200655c508d748e/docs/design/images/workbench-v0.2-graphite.png",
-      "provenance": "repository-tracked historical capture",
-      "currentRelease": false
+      "sha256": "17ea689afa72a3bf593f68799b09469db427ebacf0e01e795e90996028a75927",
+      "width": 760,
+      "height": 700,
+      "en": "English monitoring interface · synthetic telemetry",
+      "zh": "英文监控界面 · 合成测试指标",
+      "ref": "dead60655511bcbbdc54374898ded49cd53b924e",
+      "source": "https://github.com/xzcode/ex-shell/blob/dead60655511bcbbdc54374898ded49cd53b924e/apps/desktop/tests/monitor-enhanced.spec.ts",
+      "provenance": "Public source, isolated browser test with product test fixture; crop of visible English monitor summary; no real server data. See docs/ui/v2.2/capture-evidence.md.",
+      "currentRelease": false,
+      "displayApproved": true,
+      "displayLocale": "en"
     }
   },
   "db-ex": {
@@ -36,15 +38,17 @@
     },
     "screenshot": {
       "file": "/screenshots/db-ex.png",
-      "sha256": "dcbb8d9734e5933bbfea3ee86031d72a93531ddf8f51228fc19bd57c93880a44",
-      "width": 1440,
+      "sha256": "1bbdc66cc153eed523588e94dc864f147fe01ec79383f79f6072b4b85e3834fb",
+      "width": 1136,
       "height": 800,
-      "en": "EX DB renderer capture with synthetic SQL test data",
-      "zh": "EX DB 真实界面，使用合成 SQL 测试数据",
+      "en": "English SQL workspace · synthetic query data",
+      "zh": "英文 SQL 工作区 · 合成查询数据",
       "ref": "f98cbba4d5c3fb7c53fd6d33f2d5fd81e6431c5c",
       "source": "https://github.com/xzcode/ex-db/blob/f98cbba4d5c3fb7c53fd6d33f2d5fd81e6431c5c/tests/ui.spec.ts",
-      "provenance": "Captured from the publicly pinned renderer in an isolated build using the existing Playwright test bridge; website-specific capture steps documented in docs/ui/v2.0/db-capture.md. No physical database or user data.",
-      "currentRelease": false
+      "provenance": "Captured from the publicly pinned renderer in an isolated build using the existing Playwright test bridge; website-specific capture steps documented in docs/ui/v2.0/db-capture.md. No physical database or user data. Display crop x=304,y=0,w=1136,h=800 excludes untranslated tree labels; original preserved in previous site commit.",
+      "currentRelease": false,
+      "displayApproved": true,
+      "displayLocale": "en"
     }
   },
   "toolbox-ex": {
@@ -80,7 +84,9 @@
       "ref": "f0f511e0a9956c42e58f3655a58f38ce71c0e384",
       "source": "https://github.com/xzcode/diff-ex/blob/f0f511e0a9956c42e58f3655a58f38ce71c0e384/docs/screenshots/text-comparison.png",
       "provenance": "repository-tracked historical capture",
-      "currentRelease": false
+      "currentRelease": false,
+      "displayApproved": true,
+      "displayLocale": "en"
     }
   },
   "cdc-ex": {
@@ -104,7 +110,9 @@
       "ref": "95574543b00a66a8d493255becabf2fc8c50234d",
       "source": "https://github.com/xzcode/cdc-ex/blob/95574543b00a66a8d493255becabf2fc8c50234d/docs/screenshots/ui-polish/overview.png",
       "provenance": "repository-tracked historical capture",
-      "currentRelease": false
+      "currentRelease": false,
+      "displayApproved": true,
+      "displayLocale": "en"
     }
   },
   "office-ex": {
@@ -120,15 +128,17 @@
     },
     "screenshot": {
       "file": "/screenshots/office-ex.png",
-      "sha256": "d29ae6e2af470f6aa865cd8c68f13fdbaca48c68adc86129af6c87a2340060ed",
-      "width": 1440,
-      "height": 874,
-      "en": "M5 Writer actual UI capture",
-      "zh": "M5 Writer 实际界面截图",
-      "ref": "023841e17d8fb90ad78d19abe7e501d019945e40",
-      "source": "https://github.com/xzcode/office-ex/blob/023841e17d8fb90ad78d19abe7e501d019945e40/docs/verification/m5/ribbon/writer.png",
-      "provenance": "repository-tracked historical capture",
-      "currentRelease": false
+      "sha256": "5165c460fb53805531ab263e0d8a407bcd23941661275df0c332c3a9d16518a6",
+      "width": 1280,
+      "height": 820,
+      "en": "English Writer interface · sample document",
+      "zh": "英文 Writer 界面 · 示例文档",
+      "ref": "a26fdb4abf53d5cdc80cd5966cad317b18038ea6",
+      "source": "https://github.com/xzcode/ex-office/blob/a26fdb4abf53d5cdc80cd5966cad317b18038ea6/packages/ui/src/renderer.ts",
+      "provenance": "Actual bundled renderer from pinned public source; test-only desktop bridge, created English synthetic document; no native file access or saving. See docs/ui/v2.2/capture-evidence.md.",
+      "currentRelease": false,
+      "displayApproved": true,
+      "displayLocale": "en"
     }
   },
   "mail-ex": {
@@ -151,7 +161,9 @@
       "zh": "M11 Linux 原生空收件箱（隔离验收环境）",
       "source": "https://github.com/xzcode/mail-ex/blob/6c818a553851f6c8b49ccc1c6a572b34af5391e0/docs/BUILD_EVIDENCE.md#cooperative-sync-and-mobile-source-foundation--2026-11-30",
       "provenance": "local native capture and repository acceptance record; exact screenshot build revision not recorded",
-      "currentRelease": false
+      "currentRelease": false,
+      "displayApproved": true,
+      "displayLocale": "en"
     }
   },
   "remote-ex": {
@@ -211,7 +223,9 @@
       "ref": "77a39ad11ab0c6459b000db8b7cbaaca4fa846e7",
       "source": "https://github.com/xzcode/design-ex/blob/77a39ad11ab0c6459b000db8b7cbaaca4fa846e7/docs/screenshots/m1-workbench-black.png",
       "provenance": "repository-tracked historical capture",
-      "currentRelease": false
+      "currentRelease": false,
+      "displayApproved": true,
+      "displayLocale": "en"
     }
   },
   "execvori-ex": {
@@ -247,7 +261,9 @@
       "ref": "3bab27bf8db4559926b7c032472302761a828bd7",
       "source": "https://github.com/xzcode/ex-vision/blob/3bab27bf8db4559926b7c032472302761a828bd7/docs/images/live-workbench.png",
       "provenance": "repository-tracked integration test capture; not physical camera acceptance",
-      "currentRelease": false
+      "currentRelease": false,
+      "displayApproved": true,
+      "displayLocale": "en"
     }
   }
 }

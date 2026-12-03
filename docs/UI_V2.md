@@ -12,3 +12,10 @@ Implemented 2026-12-03 in the existing Astro static website. Uses the owner-appr
 The owner supplied the preferred homepage reference and requested closer visual alignment. Reworked the landing page rather than regenerating its brand assets: EX Zone title and gradient headline, four overlapping and illuminated real application captures, compact horizontal featured cards, and six-column desktop product matrix. EX Vision and EX Network Core occupy the final extended row. The actual EX DB renderer capture uses the public source and synthetic test data documented in [db-capture.md](ui/v2.0/db-capture.md). Header search submits to the existing Pagefind-powered document search; no nonfunctional video, blog or placeholder controls. The reference's old names and logo are not restored.
 
 Verified 189 static pages, nine release tests, desktop and mobile browser checks including global header search, three locales, light theme, product links, download/doc pages, mobile menu and overflow. No browser console or resource errors in the smoke suite. The 1536×1024 homepage capture is [here](ui/v2.0/homepage-1536x1024.png). This is an actual website build, not a generated visual mockup.
+
+## Bright V2.2 implementation
+
+The latest owner-approved light design supersedes the earlier dark homepage
+direction for first visits. See [current design and validation](ui/v2.2/DESIGN.md).
+Existing dark-mode preferences, original routes, source and release evidence
+remain preserved. Screenshots are actual English renderer captures.

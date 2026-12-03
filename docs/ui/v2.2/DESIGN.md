@@ -1,0 +1,37 @@
+# EX Zone V2.2 — bright identity
+
+Owner approved the light glass design direction on 2026-12-03. Reference:
+ex_zone_明亮玻璃霓光設計系統板.png, 1672×941, SHA-256
+94a223c7323100011544f53745a707ed33f50f525fe74375178aa04d0471ecaf.
+The reference PNG is verified in the conversation working copy; this document
+records its hash, not a claim that the original PNG was committed.
+
+The new stylesheet is scripts/ui-bright.css. The homepage retains luminous
+blue/violet waves and a four-window display. All secondary routes and body
+sections use calm white/slate surfaces, restrained borders and soft shadows.
+Default first visit is soft light; stored theme choices and black, gray and
+system themes are respected. Existing 17 product/component images are reused
+from the verified V2.1 web archive without modifying their bytes.
+
+The V2.2 header icon uses the approved orbital EX app-tile derivative with
+intrinsic aspect ratio. The old wordmark is not stretched or reused. Full
+standalone master wordmark and native platform icon rollout are separate.
+
+All visible screenshots use English display content and actual pinned product
+renderer captures. See [capture evidence](capture-evidence.md). Products without
+verified English captures show approved icon artwork and an explicit pending
+preview rather than a generated product UI. Version numbers and download links
+are derived from verified releases. The blog is an actual release journal; no
+editorial posts, promotional video, unsupported features or downloads invented.
+
+Existing 189 localized routes preserved, blog and search routes add six pages,
+total 195 plus the existing 404. Download overview and documentation overview
+are distinct from product detail pages. Pre-launch noindex, CSP and legal
+review safeguards are unchanged. Cloudflare deployment is still the existing
+Git-triggered process; no infrastructure or application packaging changes.
+
+Validation: nine release-data tests; build for 195 routes and three Pagefind
+indexes; 31 Chromium desktop/mobile visits and assertions for search, download
+filter, all three locales, default light, persisted theme choices, mobile
+overflow, actual image loading, and logo aspect ratio. Zero browser console
+or resource errors in the smoke suite.

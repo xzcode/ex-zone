@@ -9,6 +9,7 @@ export function localizedPath(path,lang){
 }
 export function canonical(path,lang){return new URL(localizedPath(path,lang),SITE).href}
 const titleByRoute={
+ blog:['Blog & Updates','博客与更新','部落格與更新'],search:['Search','搜索','搜尋'],
  home:['EX Zone · EX software family','EX Zone · EX 系列软件','EX Zone · EX 系列軟體'],
  products:['Products','产品目录','產品目錄'],product:['Product','产品介绍','產品介紹'],
  downloads:['Downloads','软件下载','軟體下載'],versions:['Version history','历史版本','歷史版本'],
@@ -29,5 +30,5 @@ export function metadata(page){
   '探索 EX 系列軟體、官方倉庫、已核對的發布連結與產品文件。'
  ][langIndex];
  const subject=name?name+' — '+titleByRoute[page.route][langIndex]+'. ':'';
- return {title,description:subject+description,url:canonical(page.path,page.lang),alternates:LANGS.map(lang=>({lang,url:canonical(page.path,lang)})),image:new URL('/brand/v2.1/'+(name?repositorySlug(page.product):'ex-zone-social')+'.png',SITE).href};
+ return {title,description:subject+description,url:canonical(page.path,page.lang),alternates:LANGS.map(lang=>({lang,url:canonical(page.path,lang)})),image:new URL(name?'/brand/v2.1/'+repositorySlug(page.product)+'.png':'/brand/v2.2/ex-zone-social.png',SITE).href};
 }

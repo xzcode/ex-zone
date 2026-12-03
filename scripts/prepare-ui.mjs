@@ -37,6 +37,7 @@ for (const p of extra) {
   await save('public/ui/assets/'+p.id+'.png',png);
 }
 const evidence=JSON.parse(await read('data/product-evidence.json'));
+for(const row of Object.values(evidence)){if(row.screenshot?.displayApproved===false)delete row.screenshot;}
 assert.deepEqual(Object.keys(evidence).sort(), [...ids].sort());
 for(const [id,row] of Object.entries(evidence)){
   assert(/^[0-9a-f]{40}$/.test(row.license.ref));
@@ -55,11 +56,16 @@ for(const [name,digest] of Object.entries(brandV2.files)){
  assert(/^[a-z0-9.-]+$/.test(name),name);
  assert.equal(sha(await readFile(resolve(root,'public/brand/v2.1',name))),digest,'V2 brand checksum '+name);
 }
-await save('public/ui/style.css', css+'\n'+await read('scripts/ui-v2.css'));
+const masterV22=JSON.parse(await read('public/brand/v2.2/manifest.json'));
+for(const [name,digest] of Object.entries(masterV22.files)){
+ assert(/^[a-z0-9.-]+$/.test(name),name);
+ assert.equal(sha(await readFile(resolve(root,'public/brand/v2.2',name))),digest,'V2.2 logo checksum '+name);
+}
+await save('public/ui/style.css', css+'\n'+await read('scripts/ui-v2.css')+'\n'+await read('scripts/ui-bright.css'));
 await save('public/ui/traditional.js', trad);
 const replace = (s, from, to) => { assert(s.includes(from), `Migration anchor missing: ${from.slice(0,80)}`); return s.replace(from,to); };
 const routeHelpers = `function routePath(r,p,l){const prefix=l==='en'?'':'/'+l.toLowerCase();let tail=r==='home'?'':r==='product'?'products/'+p:r==='versions'?'products/'+p+'/versions':r+(p&&['downloads','docs'].includes(r)?'/'+p:'');return prefix+'/'+(tail?tail+'/':'')}
-function rewriteLinks(html){return html.replace(/href="\\#(home|products|product|downloads|versions|docs|changelog|developers|about|preferences|privacy|licenses|terms)(?:\\/([a-z0-9-]+))?"/g,(_m,r,p)=>'href="'+routePath(r,p,lang)+'"')}
+function rewriteLinks(html){return html.replace(/href="\\#(home|products|product|downloads|versions|docs|changelog|blog|search|developers|about|preferences|privacy|licenses|terms)(?:\\/([a-z0-9-]+))?"/g,(_m,r,p)=>'href="'+routePath(r,p,lang)+'"')}
 `;
 const releaseSnapshot=JSON.parse(await read('data/releases.json'));
 assert.equal(releaseSnapshot.schema,1);
@@ -139,7 +145,7 @@ runtime = 'const repositoryMoves='+JSON.stringify(REPOSITORY_MOVES)+';\nconst re
 // N2: use the confirmed current library repository.
 runtime=runtime.replaceAll("GH+'network-core-ex'","GH+repositorySlug('network-core-ex')");
 // UI V2 uses reviewed web exports; stable product keys remain unchanged.
-runtime=replace(runtime,"const asset=n=>'/ui/assets/'+n;","const asset=n=>{const k=n.replace(/\\.png$/,'');if(k==='ex-dark'||k==='ex-light')return '/brand/v2.1/ex-master.webp';if(k==='ex-zone')return '/brand/v2.1/ex-zone-social.png';if(k==='favicon-32')return '/brand/v2.1/icon-32.png';const mapped=repositorySlug(k);return brandProductIds.includes(mapped)?'/brand/v2.1/'+mapped+'.webp':'/ui/assets/'+n;};");
+runtime=replace(runtime,"const asset=n=>'/ui/assets/'+n;","const asset=n=>{const k=n.replace(/\\.png$/,'');if(k==='ex-dark'||k==='ex-light')return '/brand/v2.2/ex-master-tile.webp';if(k==='ex-zone')return '/brand/v2.2/ex-zone-social.png';if(k==='favicon-32')return '/brand/v2.2/icon-32.png';const mapped=repositorySlug(k);return brandProductIds.includes(mapped)?'/brand/v2.1/'+mapped+'.webp':'/ui/assets/'+n;};");
 runtime='const brandProductIds='+JSON.stringify(Object.keys(brandV2.files).filter(n=>n.endsWith('.webp')&&n!=='ex-master.webp').map(n=>n.slice(0,-5)))+';\n'+runtime;
 runtime=runtime.replaceAll('DESIGN PREVIEW · BRAND V1.0','EX SERIES · BRAND V2.1').replaceAll('设计预览 · 品牌 V1.0','EX 系列 · 品牌 V2.1').replaceAll('EX Series V1.0 identity system','EX Series identity system').replaceAll('EX 系列 V1.0 品牌规范','EX 系列品牌规范');
 runtime=replace(runtime,'const views={home,products:catalog,','const views={home:homeV2,products:catalog,');
@@ -147,19 +153,28 @@ runtime=replace(runtime,'const views={home:homeV2,',await read('scripts/runtime-
 runtime=replace(runtime,'product:detail,downloads:download,','product:detailV2,downloads:download,');
 runtime=replace(runtime,'let links=navs().map(',"let links=[['home',t('Home','首页')],...navs(),['about',t('About','关于')]].map(");
 runtime=replace(runtime,'<div class="tools"><a class="iconlink"','<div class="tools">\${v2HeaderSearch()}<a class="iconlink"');
+runtime=runtime.replace("theme=store.get('ex-theme')||'system'","theme=store.get('ex-theme')||'light'");
+runtime=runtime.replace("EX SERIES / V1.0","EX SERIES / V2.2");
+runtime=runtime.replaceAll("BRAND V2.1","BRAND V2.2").replaceAll("品牌 V2.1","品牌 V2.2");
+runtime=replace(runtime,'<span>EX Zone</span></a>','<span>EX Zone<small>EX Series Software</small></span></a>');
+runtime=replace(runtime,"a.map(productCard).join('')","a.map(brightCatalogCard).join('')");
+runtime=replace(runtime,"['changelog',t('Changelog','更新日志')]","['blog',t('Blog','博客')]");
+runtime=replace(runtime,'downloads:download,versions,docs,changelog,','downloads:downloadOverviewV22,versions,docs:docsOverviewV22,changelog,blog:brightBlog,search:brightSearch,');
+runtime=replace(runtime,"routePath(route,['product','versions','docs','downloads'].includes(route)?id:undefined,v)","routePath(route,['product','versions','docs','downloads'].includes(route)&&document.documentElement.dataset.overview!=='true'?id:undefined,v)");
+runtime=replace(runtime,"aria-label=\"Mobile navigation\">${links}","aria-label=\"Mobile navigation\">${links}<a href=\"#search\">${t('Search EX Series','搜索 EX 系列')}</a>");
 await save('public/ui/runtime.js', runtime);
-const common = ['home','products','downloads','docs','changelog','developers','about','preferences','privacy','licenses','terms'].map(route=>({route,product:'db-ex',suffix:route==='home'?'':route}));
+const common = ['home','products','downloads','docs','changelog','blog','search','developers','about','preferences','privacy','licenses','terms'].map(route=>({route,product:'db-ex',suffix:route==='home'?'':route}));
 const details = ids.flatMap(product=>[{route:'product',product,suffix:'products/'+product},{route:'versions',product,suffix:'products/'+product+'/versions'},{route:'downloads',product,suffix:'downloads/'+product},{route:'docs',product,suffix:'docs/'+product}]);
 const all = [];
 for (const lang of ['en','zh-CN','zh-TW']) for(const page of [...common,...details]) {
   const path = [lang==='en'?'':lang.toLowerCase(),page.suffix].filter(Boolean).join('/');
-  const html = { lang, dataset:{route:page.route,product:page.product} }, appNode = {innerHTML:''};
+  const html = { lang, dataset:{route:page.route,product:page.product,overview:String(page.suffix===page.route)} }, appNode = {innerHTML:''};
   const win = {scrollTo(){},addEventListener(){}};
   const ctx = vm.createContext({window:win,document:{documentElement:html,getElementById:()=>appNode,addEventListener(){}},localStorage:{getItem:()=>null,setItem(){}},matchMedia:()=>({matches:true,addEventListener(){}})});
   vm.runInContext(trad,ctx,{timeout:1000}); vm.runInContext(runtime,ctx,{timeout:1000});
   assert(appNode.innerHTML.includes('<main id="main"'), path);
-  assert(!/href="#(?:home|products|product|downloads|versions|docs|changelog|developers|about|preferences|privacy|licenses|terms)(?:\/|\")/.test(appNode.innerHTML),path);
-  all.push({path,lang,route:page.route,product:page.product,markup:appNode.innerHTML});
+  assert(!/href="#(?:home|products|product|downloads|versions|docs|changelog|blog|search|developers|about|preferences|privacy|licenses|terms)(?:\/|\")/.test(appNode.innerHTML),path);
+  all.push({path,lang,route:page.route,product:page.product,overview:page.suffix===page.route,markup:appNode.innerHTML});
 }
 const paths = new Set(all.map(p=>'/'+(p.path?p.path+'/':'')));
 assert.equal(paths.size,all.length);

@@ -18,3 +18,14 @@ Rollout asset source: [ex-brand@7086bb1](https://github.com/xzcode/ex-brand/tree
 The owner approved the new high-end EX Zone homepage direction and requested implementation on 2026-12-03. V1.0 above is preserved as historical reference and as the functional route runtime. V2.0 replaces the active homepage layout and visual tokens through scripts/runtime-v2.js and scripts/ui-v2.css. Approved EX product shapes remain unchanged; the owner-selected Concept B master wordmark (revision 2.1) supersedes the earlier V2.0 wordmark. The web-sized assets are verified against public/brand/v2.1/manifest.json. No generated product screenshot or new visual reinterpretation is used.
 
 Keep old URLs, all three languages, existing download/doc/search functions, themes and pre-launch security/SEO guards. The current V2.0 implementation uses real historical/test interface captures. Native installation icon rollout and owner visual acceptance of the implemented site are separate.
+
+## UI V2.2 — approved bright design
+
+The latest owner-confirmed bright glass design is authoritative for the active
+site. Preserve the vivid home Banner and restrained body/secondary pages;
+do not reintroduce heavy glow on inner pages. Read docs/ui/v2.2/DESIGN.md and
+public/brand/v2.2/manifest.json. Use the V2.2 orbital tile at its original
+aspect ratio; the approved 17 existing product/component assets are unchanged.
+Use only English product screenshots with recorded evidence. Preserve all
+functional routes, platform filtering, search, release data and SEO/security
+guards; keep previous design references as history.

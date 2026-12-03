@@ -1,0 +1,22 @@
+{
+  "revision": "2.2",
+  "source_commit": "5f9ee523ed46622ef46d20854e539eb66d4fa59e",
+  "source_sha256": "58d58064ec78388482b96dae787564c5b6702c3f73e11312ea8715a57e4330c6",
+  "source_crop_xyxy": [
+    142,
+    471,
+    356,
+    676
+  ],
+  "note": "Web derivative of the owner-approved orbital EX app tile; aspect ratio preserved. Full standalone wordmark export is a separate asset.",
+  "files": {
+    "ex-master-tile.webp": "4bbd93fde843637cf898cc9f27ea47ec937d5f29be5e520e61717e41029dcfb4",
+    "ex-zone-social.png": "b64fe90f7295d52850560ef4d9ec45fcbf99b531178005433dc9cb37110e4b41",
+    "icon-180.png": "0c0e698802deacd499e16f47105b2cf47f9314ffc0c0abee9414f79e4dcc7861",
+    "icon-32.png": "305b79beb6f4e2bc251e494cbc0ce91a03c4ef591a759b9d061c6ce124daf09f",
+    "icon-64.png": "d0ad9c38ac1e5d5131b68a7d60d5fdc792f050df0140c46c42e5f3b076e5276d"
+  },
+  "archive_repository": "xzcode/ex-brand",
+  "archive_commit": "c4fd3159778423e531bc67e3fa5e424f1c897843",
+  "archive_directory": "design/v2.0/web/v2.2"
+}
