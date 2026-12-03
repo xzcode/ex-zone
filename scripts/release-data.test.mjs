@@ -4,7 +4,7 @@ const r={tag_name:'v1',published_at:'2026-11-30T00:00:00Z',html_url:url+'tag/v1'
 test('official assets, architecture and source exclusion',()=>{const x=normalize(p,r);assert.equal(x.files.length,2);assert.deepEqual(x.files[0].slice(2,4),['macOS','Apple Silicon']);assert.equal(x.files[1][4],r.assets[1].browser_download_url)});
 test('drafts and untrusted sources are rejected',()=>{assert.equal(normalize(p,{...r,draft:true}),null);assert.equal(normalize(p,{...r,html_url:'https://example.com'}),null)});
 test('missing publish date and unsupported package formats',()=>{assert.equal(normalize(p,{...r,published_at:null}),null);assert.equal(normalize(p,{...r,assets:[r.assets[2]]}).files.length,0)});
-test('preserve prerelease flag',()=>{assert.equal(normalize(p,{...r,prerelease:true}).pre,true);assert.equal(PRODUCTS.length,12)});
+test('preserve prerelease flag',()=>{assert.equal(normalize(p,{...r,prerelease:true}).pre,true);assert.equal(PRODUCTS.length,13)});
 test('failed sync retains known releases',()=>{const a=normalize(p,r);const b=mergeProduct(p,[],null,{checkedAt:'2026-11-29',releases:[a]},{listOk:false,latestOk:false,checkedAt:'2026-11-30'});assert.equal(b.status,'stale');assert.equal(b.checkedAt,'2026-11-29');assert.equal(b.stableTag,'v1');assert.deepEqual(b.releases,[a])});
 test('preview-only product has no stable version',()=>{const a=normalize(p,{...r,prerelease:true});const b=mergeProduct(p,[a],null,null,{listOk:true,latestOk:true,checkedAt:'2026-11-30'});assert.equal(b.status,'checked');assert.equal(b.stableTag,null);assert.equal(b.releases.length,1)});
 

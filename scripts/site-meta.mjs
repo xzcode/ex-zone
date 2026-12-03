@@ -1,3 +1,4 @@
+import {repositorySlug} from './release-data.mjs';
 import evidence from '../data/product-evidence.json' with { type: 'json' };
 export const SITE='https://ex-zone.com';
 export const LANGS=['en','zh-CN','zh-TW'];
@@ -28,5 +29,5 @@ export function metadata(page){
   '探索 EX 系列軟體、官方倉庫、已核對的發布連結與產品文件。'
  ][langIndex];
  const subject=name?name+' — '+titleByRoute[page.route][langIndex]+'. ':'';
- return {title,description:subject+description,url:canonical(page.path,page.lang),alternates:LANGS.map(lang=>({lang,url:canonical(page.path,lang)})),image:new URL('/ui/assets/'+(name?page.product:'ex-zone')+'.png',SITE).href};
+ return {title,description:subject+description,url:canonical(page.path,page.lang),alternates:LANGS.map(lang=>({lang,url:canonical(page.path,lang)})),image:new URL('/brand/v2.1/'+(name?repositorySlug(page.product):'ex-zone-social')+'.png',SITE).href};
 }

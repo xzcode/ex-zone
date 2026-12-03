@@ -12,3 +12,9 @@ Owner approved UI V1.0 on 2026-11-30. UI-01–UI-11 are locked. The archived pro
 Canonical brand resources: [xzcode/ex-brand](https://github.com/xzcode/ex-brand). The repository rename does not authorize any change to the approved layout or brand artwork. Preserve the original HTML blob and rewrite legacy links in generated pages only.
 
 Rollout asset source: [ex-brand@7086bb1](https://github.com/xzcode/ex-brand/tree/7086bb1e6c74a72b023703cd52630376118e7777/approved/v1.0/icons). Original UI and embedded PNGs remain unchanged.
+
+## UI V2.0 — approved direction implemented
+
+The owner approved the new high-end EX Zone homepage direction and requested implementation on 2026-12-03. V1.0 above is preserved as historical reference and as the functional route runtime. V2.0 replaces the active homepage layout and visual tokens through scripts/runtime-v2.js and scripts/ui-v2.css. Approved EX product shapes remain unchanged; the owner-selected Concept B master wordmark (revision 2.1) supersedes the earlier V2.0 wordmark. The web-sized assets are verified against public/brand/v2.1/manifest.json. No generated product screenshot or new visual reinterpretation is used.
+
+Keep old URLs, all three languages, existing download/doc/search functions, themes and pre-launch security/SEO guards. The current V2.0 implementation uses real historical/test interface captures. Native installation icon rollout and owner visual acceptance of the implemented site are separate.

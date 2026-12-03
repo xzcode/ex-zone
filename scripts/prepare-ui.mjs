@@ -30,8 +30,8 @@ for (const [name, uri] of Object.entries(assets)) {
 }
 for (const p of extra) {
   assert(/^[a-z0-9-]+$/.test(p.id));
-  assert(['productivity','developer'].includes(p.cat));
-  assert.equal(p.asset.path,'assets/ex-brand/products/'+p.id+'.png');
+  assert(['productivity','developer','operations'].includes(p.cat));
+  assert.equal(p.asset.path,p.id==='ex-vision'?'public/brand/v2.1/ex-vision.png':'assets/ex-brand/products/'+p.id+'.png');
   const png=await readFile(resolve(root,p.asset.path));
   assert.equal(sha(png),p.asset.sha256,p.id+' brand source checksum mismatch');
   await save('public/ui/assets/'+p.id+'.png',png);
@@ -50,7 +50,12 @@ for(const [id,row] of Object.entries(evidence)){
     assert.equal(shot.currentRelease,false);
   }
 }
-await save('public/ui/style.css', css);
+const brandV2=JSON.parse(await read('public/brand/v2.1/manifest.json'));
+for(const [name,digest] of Object.entries(brandV2.files)){
+ assert(/^[a-z0-9.-]+$/.test(name),name);
+ assert.equal(sha(await readFile(resolve(root,'public/brand/v2.1',name))),digest,'V2 brand checksum '+name);
+}
+await save('public/ui/style.css', css+'\n'+await read('scripts/ui-v2.css'));
 await save('public/ui/traditional.js', trad);
 const replace = (s, from, to) => { assert(s.includes(from), `Migration anchor missing: ${from.slice(0,80)}`); return s.replace(from,to); };
 const routeHelpers = `function routePath(r,p,l){const prefix=l==='en'?'':'/'+l.toLowerCase();let tail=r==='home'?'':r==='product'?'products/'+p:r==='versions'?'products/'+p+'/versions':r+(p&&['downloads','docs'].includes(r)?'/'+p:'');return prefix+'/'+(tail?tail+'/':'')}
@@ -133,6 +138,13 @@ runtime = runtime.replaceAll('GH+p.id','GH+repositorySlug(p.id)').replaceAll('xz
 runtime = 'const repositoryMoves='+JSON.stringify(REPOSITORY_MOVES)+';\nconst repositorySlug=id=>repositoryMoves[id]||id;\n'+runtime;
 // N2: use the confirmed current library repository.
 runtime=runtime.replaceAll("GH+'network-core-ex'","GH+repositorySlug('network-core-ex')");
+// UI V2 uses reviewed web exports; stable product keys remain unchanged.
+runtime=replace(runtime,"const asset=n=>'/ui/assets/'+n;","const asset=n=>{const k=n.replace(/\\.png$/,'');if(k==='ex-dark'||k==='ex-light')return '/brand/v2.1/ex-master.webp';if(k==='ex-zone')return '/brand/v2.1/ex-zone-social.png';if(k==='favicon-32')return '/brand/v2.1/icon-32.png';const mapped=repositorySlug(k);return brandProductIds.includes(mapped)?'/brand/v2.1/'+mapped+'.webp':'/ui/assets/'+n;};");
+runtime='const brandProductIds='+JSON.stringify(Object.keys(brandV2.files).filter(n=>n.endsWith('.webp')&&n!=='ex-master.webp').map(n=>n.slice(0,-5)))+';\n'+runtime;
+runtime=runtime.replaceAll('DESIGN PREVIEW · BRAND V1.0','EX SERIES · BRAND V2.1').replaceAll('设计预览 · 品牌 V1.0','EX 系列 · 品牌 V2.1').replaceAll('EX Series V1.0 identity system','EX Series identity system').replaceAll('EX 系列 V1.0 品牌规范','EX 系列品牌规范');
+runtime=replace(runtime,'const views={home,products:catalog,','const views={home:homeV2,products:catalog,');
+runtime=replace(runtime,'const views={home:homeV2,',await read('scripts/runtime-v2.js')+'\nconst views={home:homeV2,');
+runtime=replace(runtime,'product:detail,downloads:download,','product:detailV2,downloads:download,');
 await save('public/ui/runtime.js', runtime);
 const common = ['home','products','downloads','docs','changelog','developers','about','preferences','privacy','licenses','terms'].map(route=>({route,product:'db-ex',suffix:route==='home'?'':route}));
 const details = ids.flatMap(product=>[{route:'product',product,suffix:'products/'+product},{route:'versions',product,suffix:'products/'+product+'/versions'},{route:'downloads',product,suffix:'downloads/'+product},{route:'docs',product,suffix:'docs/'+product}]);

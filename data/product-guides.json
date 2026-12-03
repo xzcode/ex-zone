@@ -236,5 +236,32 @@
         "docs/security/threat-model.md"
       ]
     ]
+  },
+  "ex-vision": {
+    "ref": "3bab27bf8db4559926b7c032472302761a828bd7",
+    "en": "See the deployment, architecture and verification documentation for IP camera connections, live playback, recording, storage and operational constraints.",
+    "zh": "参阅部署、技术架构与验收文档，了解摄像机接入、直播回放、录像存储和运行限制。",
+    "links": [
+      [
+        "README",
+        "项目说明",
+        "README.md"
+      ],
+      [
+        "Operations",
+        "运维指南",
+        "docs/OPERATIONS.zh-CN.md"
+      ],
+      [
+        "Architecture",
+        "技术架构",
+        "docs/ARCHITECTURE.md"
+      ],
+      [
+        "Verification",
+        "验收记录",
+        "docs/VERIFICATION.md"
+      ]
+    ]
   }
 }

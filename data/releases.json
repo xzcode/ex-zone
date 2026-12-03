@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-02",
+  "checkedAt": "2026-12-03",
   "products": {
     "shell-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "stableTag": "v0.4.23",
       "releases": [
         {
@@ -724,7 +724,7 @@
     },
     "db-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "stableTag": "v1.2.3",
       "releases": [
         {
@@ -1561,13 +1561,13 @@
     },
     "toolbox-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "stableTag": null,
       "releases": []
     },
     "diff-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "stableTag": null,
       "releases": [
         {
@@ -1640,7 +1640,7 @@
     },
     "cdc-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "stableTag": null,
       "releases": [
         {
@@ -1674,7 +1674,7 @@
     },
     "office-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "stableTag": null,
       "releases": [
         {
@@ -1909,7 +1909,7 @@
     },
     "mail-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "stableTag": null,
       "releases": [
         {
@@ -1957,7 +1957,7 @@
     },
     "remote-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "stableTag": null,
       "releases": [
         {
@@ -2019,25 +2019,31 @@
     },
     "network-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "stableTag": null,
       "releases": []
     },
     "battle-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "stableTag": null,
       "releases": []
     },
     "design-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "stableTag": null,
       "releases": []
     },
     "execvori-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
+      "stableTag": null,
+      "releases": []
+    },
+    "ex-vision": {
+      "status": "checked",
+      "checkedAt": "2026-12-03",
       "stableTag": null,
       "releases": []
     }

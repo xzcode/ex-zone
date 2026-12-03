@@ -213,5 +213,29 @@
       "url": "https://github.com/xzcode/execvori-ex/blob/b9cc0b55fb468e50987617aa5953127501bb2cbc/LICENSE",
       "checkedAt": "2026-11-30"
     }
+  },
+  "ex-vision": {
+    "name": "EX Vision",
+    "license": {
+      "code": "MIT",
+      "en": "MIT",
+      "zh": "MIT",
+      "ref": "3bab27bf8db4559926b7c032472302761a828bd7",
+      "path": "LICENSE",
+      "url": "https://github.com/xzcode/ex-vision/blob/3bab27bf8db4559926b7c032472302761a828bd7/LICENSE",
+      "checkedAt": "2026-12-03"
+    },
+    "screenshot": {
+      "file": "/screenshots/ex-vision.png",
+      "sha256": "263ef9046d2eadf8bdb0a64c27b371ef4891a86fa5b7d120f02ce32661bc011c",
+      "width": 1440,
+      "height": 900,
+      "en": "Verified synthetic RTSP live workbench capture",
+      "zh": "已核验的合成 RTSP 实时工作台截图",
+      "ref": "3bab27bf8db4559926b7c032472302761a828bd7",
+      "source": "https://github.com/xzcode/ex-vision/blob/3bab27bf8db4559926b7c032472302761a828bd7/docs/images/live-workbench.png",
+      "provenance": "repository-tracked integration test capture; not physical camera acceptance",
+      "currentRelease": false
+    }
   }
 }
