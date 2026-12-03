@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { PRODUCTS, normalize, mergeProduct, repositoryReleaseApi } from './release-data.mjs';
+import { snapshotChanged } from './snapshot-diff.mjs';
 const file=resolve('data/releases.json');
 let old={products:{}};
 try {old=JSON.parse(await readFile(file,'utf8'))} catch(e){if(e.code!=='ENOENT')throw e}
@@ -25,5 +26,10 @@ if(process.argv.includes('--require-complete')){
   const failed=PRODUCTS.filter(id=>next.products[id].status!=='checked');
   if(failed.length)throw Error('Incomplete refresh; existing snapshot preserved: '+failed.join(', '));
 }
+if(!snapshotChanged(old,next)){
+  console.log('Verified release data; published snapshot is unchanged (observation dates ignored).');
+} else {
 await mkdir(dirname(file),{recursive:true});
 await writeFile(file+'.tmp',JSON.stringify(next,null,2)+'\n');await rename(file+'.tmp',file);
+  console.log('Release content changed; wrote verified snapshot.');
+}

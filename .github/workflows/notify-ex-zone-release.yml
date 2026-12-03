@@ -1,0 +1,52 @@
+name: Notify EX Zone of a published release
+on:
+  workflow_call:
+    secrets:
+      EX_ZONE_REFRESH_TOKEN:
+        description: Fine-grained token scoped ONLY to xzcode/ex-zone with Actions write
+        required: false
+permissions: {}
+jobs:
+  notify:
+    if: >-
+      github.repository_owner == 'xzcode' &&
+      contains(fromJSON('["xzcode/ex-shell","xzcode/ex-db","xzcode/ex-toolbox","xzcode/ex-diff","xzcode/ex-cdc","xzcode/ex-office","xzcode/ex-mail","xzcode/ex-remote","xzcode/ex-network","xzcode/ex-battle","xzcode/ex-design","xzcode/ex-pilot","xzcode/ex-vision"]'), github.repository) &&
+      github.event_name != 'pull_request' &&
+      github.event_name != 'pull_request_target' &&
+      github.event.repository.fork == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Request trusted release refresh
+        env:
+          EX_ZONE_REFRESH_TOKEN: ${{ secrets.EX_ZONE_REFRESH_TOKEN }}
+          SOURCE_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          if [ -z "$EX_ZONE_REFRESH_TOKEN" ]; then
+            echo "::notice::EX Zone release notification is not configured; six-hour scheduled refresh remains available."
+            exit 0
+          fi
+          node --input-type=module <<'JS'
+          const response = await fetch(
+            'https://api.github.com/repos/xzcode/ex-zone/actions/workflows/refresh-releases.yml/dispatches',
+            {
+              method: 'POST',
+              headers: {
+                Authorization: 'Bearer ' + process.env.EX_ZONE_REFRESH_TOKEN,
+                Accept: 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+                'User-Agent': 'EX-Zone-release-notifier'
+              },
+              body: JSON.stringify({ref:'master',inputs:{source:process.env.SOURCE_REPOSITORY}}),
+              signal: AbortSignal.timeout(20000),
+              redirect: 'error'
+            }
+          );
+          if (!response.ok) {
+            console.error('EX Zone refresh dispatch failed: HTTP ' + response.status);
+            process.exitCode=1;
+          } else {
+            console.log('EX Zone release refresh requested.');
+          }
+          JS

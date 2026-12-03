@@ -1,6 +1,12 @@
 name: Refresh verified release data
 on:
   workflow_dispatch:
+    inputs:
+      source:
+        description: Optional release publisher (diagnostic only)
+        type: string
+        required: false
+        default: manual
   schedule:
     - cron: '23 */6 * * *'
 permissions:
@@ -21,21 +27,30 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - run: npm ci
       - name: Verify official releases
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/sync-releases.mjs --require-complete
-      - name: Verify refreshed site
-        run: npm test && npm run build
-      - name: Commit verified snapshot if changed
+      - name: Detect substantive changes
+        id: diff
         run: |
           if git diff --quiet -- data/releases.json; then
-            echo "Release snapshot unchanged."
-            exit 0
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            echo 'All release data verified; no website deployment required.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
+      - if: steps.diff.outputs.changed == 'true'
+        run: npm ci
+      - name: Verify refreshed site
+        if: steps.diff.outputs.changed == 'true'
+        run: npm test && npm run build
+      - name: Commit verified snapshot
+        if: steps.diff.outputs.changed == 'true'
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/releases.json
           git commit -m "chore: refresh verified release snapshot"
           git push origin HEAD:master
+          echo 'Verified release changes pushed to master for the existing Cloudflare Git build.' >> "$GITHUB_STEP_SUMMARY"
