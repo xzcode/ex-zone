@@ -41,4 +41,11 @@
       }
     },200);
   });
+  // A genuine site-wide search submitted from the global header.
+  const initialQuery=new URLSearchParams(location.search).get('q');
+  const input=document.querySelector('[data-doc-search]');
+  if(initialQuery&&input){
+    input.value=initialQuery.trim().slice(0,200);
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+  }
 })();

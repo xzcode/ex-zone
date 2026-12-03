@@ -33,6 +33,18 @@
       "path": "README.md",
       "url": "https://github.com/xzcode/db-ex/blob/3ee26f62674c458fbd5ba831a6f88dbac9e879d2/README.md",
       "checkedAt": "2026-11-30"
+    },
+    "screenshot": {
+      "file": "/screenshots/db-ex.png",
+      "sha256": "dcbb8d9734e5933bbfea3ee86031d72a93531ddf8f51228fc19bd57c93880a44",
+      "width": 1440,
+      "height": 800,
+      "en": "EX DB renderer capture with synthetic SQL test data",
+      "zh": "EX DB 真实界面，使用合成 SQL 测试数据",
+      "ref": "f98cbba4d5c3fb7c53fd6d33f2d5fd81e6431c5c",
+      "source": "https://github.com/xzcode/ex-db/blob/f98cbba4d5c3fb7c53fd6d33f2d5fd81e6431c5c/tests/ui.spec.ts",
+      "provenance": "Captured from the publicly pinned renderer in an isolated build using the existing Playwright test bridge; website-specific capture steps documented in docs/ui/v2.0/db-capture.md. No physical database or user data.",
+      "currentRelease": false
     }
   },
   "toolbox-ex": {

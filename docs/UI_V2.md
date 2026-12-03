@@ -6,3 +6,9 @@ Implemented 2026-12-03 in the existing Astro static website. Uses the owner-appr
 - 13 main products including EX Vision, plus EX Network Core in developer resources and the three Office components. EX Vision screenshot is a repository-tracked synthetic RTSP acceptance capture, not a physical-camera claim. EX Vision public release availability is taken from the real GitHub API; no guessed download URL.
 - Existing 177 localized paths preserved, 12 new EX Vision routes added, total 189. Canonical product-route migration to EX-prefixed paths other than Vision is deliberately deferred to avoid breaking existing bookmarks.
 - No V1.0 prototype edits; Cloudflare static deployment and free-tier architecture unchanged. Pre-launch noindex and legal review gates retained. No application binaries or installed icons changed.
+
+## Reference-aligned refinement — 2026-12-03
+
+The owner supplied the preferred homepage reference and requested closer visual alignment. Reworked the landing page rather than regenerating its brand assets: EX Zone title and gradient headline, four overlapping and illuminated real application captures, compact horizontal featured cards, and six-column desktop product matrix. EX Vision and EX Network Core occupy the final extended row. The actual EX DB renderer capture uses the public source and synthetic test data documented in [db-capture.md](ui/v2.0/db-capture.md). Header search submits to the existing Pagefind-powered document search; no nonfunctional video, blog or placeholder controls. The reference's old names and logo are not restored.
+
+Verified 189 static pages, nine release tests, desktop and mobile browser checks including global header search, three locales, light theme, product links, download/doc pages, mobile menu and overflow. No browser console or resource errors in the smoke suite. The 1536×1024 homepage capture is [here](ui/v2.0/homepage-1536x1024.png). This is an actual website build, not a generated visual mockup.

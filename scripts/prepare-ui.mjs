@@ -46,7 +46,7 @@ for(const [id,row] of Object.entries(evidence)){
     assert.equal(shot.file,'/screenshots/'+id+'.png');
     assert.equal(sha(await readFile(resolve(root,'public'+shot.file))),shot.sha256,'Screenshot checksum: '+id);
     assert(Number.isInteger(shot.width)&&Number.isInteger(shot.height)&&shot.width>0&&shot.height>0);
-    assert(shot.source.startsWith('https://github.com/xzcode/'+id+'/blob/'));
+    assert([id,REPOSITORY_MOVES[id]||id].some(slug=>shot.source.startsWith('https://github.com/xzcode/'+slug+'/blob/')));
     assert.equal(shot.currentRelease,false);
   }
 }
@@ -145,6 +145,8 @@ runtime=runtime.replaceAll('DESIGN PREVIEW · BRAND V1.0','EX SERIES · BRAND V2
 runtime=replace(runtime,'const views={home,products:catalog,','const views={home:homeV2,products:catalog,');
 runtime=replace(runtime,'const views={home:homeV2,',await read('scripts/runtime-v2.js')+'\nconst views={home:homeV2,');
 runtime=replace(runtime,'product:detail,downloads:download,','product:detailV2,downloads:download,');
+runtime=replace(runtime,'let links=navs().map(',"let links=[['home',t('Home','首页')],...navs(),['about',t('About','关于')]].map(");
+runtime=replace(runtime,'<div class="tools"><a class="iconlink"','<div class="tools">\${v2HeaderSearch()}<a class="iconlink"');
 await save('public/ui/runtime.js', runtime);
 const common = ['home','products','downloads','docs','changelog','developers','about','preferences','privacy','licenses','terms'].map(route=>({route,product:'db-ex',suffix:route==='home'?'':route}));
 const details = ids.flatMap(product=>[{route:'product',product,suffix:'products/'+product},{route:'versions',product,suffix:'products/'+product+'/versions'},{route:'downloads',product,suffix:'downloads/'+product},{route:'docs',product,suffix:'docs/'+product}]);
