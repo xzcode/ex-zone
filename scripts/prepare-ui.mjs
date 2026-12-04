@@ -67,6 +67,11 @@ assert.deepEqual(Object.keys(diffV24.files).sort(),['ex-diff.png','ex-diff.webp'
 for(const [name,digest] of Object.entries(diffV24.files)){
  assert.equal(sha(await readFile(resolve(root,'public/brand/v2.4',name))),digest,'EX Diff V2.4 checksum '+name);
 }
+const officeV25=JSON.parse(await read('public/brand/v2.5/manifest.json'));
+assert.deepEqual(Object.keys(officeV25.files).sort(),['ex-doc.png','ex-doc.webp','ex-ppt.png','ex-ppt.webp','ex-xls.png','ex-xls.webp']);
+for(const [name,digest] of Object.entries(officeV25.files)){
+ assert.equal(sha(await readFile(resolve(root,'public/brand/v2.5',name))),digest,'Office V2.5 checksum '+name);
+}
 await save('public/ui/style.css', css+'\n'+await read('scripts/ui-v2.css')+'\n'+await read('scripts/ui-bright.css'));
 await save('public/ui/traditional.js', trad);
 const replace = (s, from, to) => { assert(s.includes(from), `Migration anchor missing: ${from.slice(0,80)}`); return s.replace(from,to); };

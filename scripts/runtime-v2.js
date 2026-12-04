@@ -13,8 +13,8 @@ function v2Product(p){
  return '<a class="v2-product" href="#product/'+p.id+'">'+picture(p.id)+'<span><strong>'+esc(p.name)+'</strong><small>'+esc(t(p.en,p.zh))+'</small></span>'+icon('arrow')+'</a>';
 }
 function v2Office(){
- const components=[['ex-word','EX Word',t('Documents','文档')],['ex-excel','EX Excel',t('Spreadsheets','表格')],['ex-powerpoint','EX PowerPoint',t('Presentations','演示')]];
- return '<section class="v2-office"><div class="v2-office-copy">'+picture('office-ex')+'<div><div class="v2-kicker">'+t('PRODUCTIVITY SUITE','办公套件')+'</div><h2>EX Office</h2><p>'+t('One place for documents, spreadsheets and presentations.','统一的文档、表格与演示工作空间。')+'</p>'+textlink('#product/office-ex',t('Explore the suite','了解套件'))+'</div></div><div class="v2-office-apps">'+components.map(([slug,name,desc])=>'<a href="#product/office-ex" class="v2-office-app"><img src="/brand/v2.1/'+slug+'.webp" alt="" width="152" height="152" loading="lazy"><strong>'+esc(name)+'</strong><small>'+esc(desc)+'</small></a>').join('')+'</div></section>';
+ const components=[['ex-doc','EX DOC',t('Documents','文档')],['ex-xls','EX XLS',t('Spreadsheets','表格')],['ex-ppt','EX PPT',t('Presentations','演示')]];
+ return '<section class="v2-office"><div class="v2-office-copy">'+picture('office-ex')+'<div><div class="v2-kicker">'+t('PRODUCTIVITY SUITE','办公套件')+'</div><h2>EX Office</h2><p>'+t('One place for documents, spreadsheets and presentations.','统一的文档、表格与演示工作空间。')+'</p>'+textlink('#product/office-ex',t('Explore the suite','了解套件'))+'</div></div><div class="v2-office-apps">'+components.map(([slug,name,desc])=>'<a href="#product/office-ex" class="v2-office-app"><img src="/brand/v2.5/'+slug+'.webp" alt="" width="152" height="152" loading="lazy"><strong>'+esc(name)+'</strong><small>'+esc(desc)+'</small></a>').join('')+'</div></section>';
 }
 function homeV2(){
  const stable=products.filter(p=>latest[p.id]).sort((a,b)=>latest[b.id].publishedAt.localeCompare(latest[a.id].publishedAt)).slice(0,3);

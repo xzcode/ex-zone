@@ -1,0 +1,14 @@
+{
+  "revision": "2.5",
+  "archive_repository": "xzcode/ex-brand",
+  "archive_commit": "f9316ff82217d3156f2bde68af1c15ba3bcd2057",
+  "archive_directory": "design/v2.0/rollout/v2.5/web",
+  "files": {
+    "ex-doc.png": "3912691f1d476eea4c6cb417df085dfc7e56a96e6a5a96f1cf6f112618e7de24",
+    "ex-doc.webp": "0650a06b4fd8191d65600ace5ad62ceefbaf0c75c701fe74cbb610d4872b97de",
+    "ex-ppt.png": "80896ab0c7f5a92eadbf04153cfcdcf30f91d1a46a10cfc00286f53d12141088",
+    "ex-ppt.webp": "20f7862238a005384fc75eba09cd2d36c8504f1ae3bee4ce49beeeea26b4a1a6",
+    "ex-xls.png": "4abf306cfe5bf5239f8c5cb497f03f74aa95b601e91e02d88e449b5eacf84ee0",
+    "ex-xls.webp": "16065fece73414be2afb6930e74c0fd52f63d6c8c21daf9af9e80365ec681dab"
+  }
+}
