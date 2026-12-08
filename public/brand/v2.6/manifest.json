@@ -1,0 +1,12 @@
+{
+  "revision": "2.6",
+  "product": "ex-remote",
+  "archive_repository": "xzcode/ex-brand",
+  "archive_commit": "d952fdee947a3188ac4432f0fe52615eff665700",
+  "archive_directory": "design/v2.0/products/ex-remote/v2.6/web",
+  "source_sha256": "b023a445b76e0e2ef51ffd0df67d587cb774fecbf7afa405cd4ada6366074a6c",
+  "files": {
+    "ex-remote.png": "37a7545b60e708d2c59ad7262db84a19fd3f3722e17173640604c7888f45dbfd",
+    "ex-remote.webp": "5f01eb6bee5c53343d28f82ac27ad96e5a9bca35a1c73e16569d88a31b1e2181"
+  }
+}

@@ -47,3 +47,7 @@ Owner-directed correction removes the unique upper-right EX panel while preservi
 ### EX Office component naming V2.5
 
 EX DOC, EX XLS and EX PPT use the pinned V2.5 lettermarks and link to the existing EX Office suite. Historical V2.1 icons are retained but no longer used for the active component cards.
+
+### EX Remote V2.6
+
+The owner-approved blue monitor and pointer icon uses the exact checksum-locked V2.6 web exports. All other product artwork is unchanged.
