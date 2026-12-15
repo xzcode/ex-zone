@@ -51,3 +51,7 @@ EX DOC, EX XLS and EX PPT use the pinned V2.5 lettermarks and link to the existi
 ### EX Remote V2.6
 
 The owner-approved blue monitor and pointer icon uses the exact checksum-locked V2.6 web exports. All other product artwork is unchanged.
+
+### EX Commander V2.7
+
+Add EX Commander as the fourteenth public application, with the checksum-locked V2.7 central control-server artwork, localized operations descriptions, source-linked documentation, license evidence, and verified release metadata. All prior artwork and the locked prototype remain unchanged.

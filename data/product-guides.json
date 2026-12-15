@@ -263,5 +263,37 @@
         "docs/VERIFICATION.md"
       ]
     ]
+  },
+  "ex-commander": {
+    "en": "Install the self-hosted server from a verified source checkout and connect authorized hosts using SSH or a supported agent. Use scoped accounts and review the pairing, backup, and security instructions before remote access. Release assets and verified platform support may differ from source capabilities.",
+    "zh": "从已核验的源码版本部署自托管服务，通过 SSH 或受支持的 Agent 连接已授权主机。使用最小权限账户，远程访问前阅读配对、备份与安全说明。实际发布资源与经过验证的平台支持可能不同于源码能力。",
+    "ref": "41cb5c58964b9bbac4b0ddce28573b8b2dbb33e6",
+    "links": [
+      [
+        "Overview & quick start",
+        "概览与快速开始",
+        "README.md"
+      ],
+      [
+        "Deployment",
+        "部署指南",
+        "docs/DEPLOYMENT.md"
+      ],
+      [
+        "Security",
+        "安全指南",
+        "docs/SECURITY.md"
+      ],
+      [
+        "Agent packages",
+        "Agent 客户端",
+        "docs/AGENT_BUNDLES.md"
+      ],
+      [
+        "MCP tools",
+        "MCP 工具",
+        "docs/MCP_TOOLS.md"
+      ]
+    ]
   }
 }

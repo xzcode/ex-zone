@@ -1,12 +1,136 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-03",
+  "checkedAt": "2026-12-15",
   "products": {
     "shell-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-03",
-      "stableTag": "v0.4.23",
+      "checkedAt": "2026-12-15",
+      "stableTag": "v0.4.28",
       "releases": [
+        {
+          "id": "shell-ex",
+          "tag": "v0.4.28",
+          "date": "2026-12-11",
+          "publishedAt": "2026-12-11T14:19:29Z",
+          "pre": false,
+          "url": "https://github.com/xzcode/ex-shell/releases/tag/v0.4.28",
+          "files": [
+            [
+              "EX-Shell_0.4.28_aarch64.dmg",
+              12451127,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-shell/releases/download/v0.4.28/EX-Shell_0.4.28_aarch64.dmg"
+            ],
+            [
+              "EX-Shell_0.4.28_amd64.deb",
+              9497640,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-shell/releases/download/v0.4.28/EX-Shell_0.4.28_amd64.deb"
+            ],
+            [
+              "EX-Shell_0.4.28_x64-setup.exe",
+              8531990,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-shell/releases/download/v0.4.28/EX-Shell_0.4.28_x64-setup.exe"
+            ]
+          ]
+        },
+        {
+          "id": "shell-ex",
+          "tag": "v0.4.27",
+          "date": "2026-12-11",
+          "publishedAt": "2026-12-11T03:33:36Z",
+          "pre": false,
+          "url": "https://github.com/xzcode/ex-shell/releases/tag/v0.4.27",
+          "files": [
+            [
+              "EX-Shell_0.4.27_aarch64.dmg",
+              12450427,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-shell/releases/download/v0.4.27/EX-Shell_0.4.27_aarch64.dmg"
+            ],
+            [
+              "EX-Shell_0.4.27_amd64.deb",
+              9496022,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-shell/releases/download/v0.4.27/EX-Shell_0.4.27_amd64.deb"
+            ],
+            [
+              "EX-Shell_0.4.27_x64-setup.exe",
+              8528183,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-shell/releases/download/v0.4.27/EX-Shell_0.4.27_x64-setup.exe"
+            ]
+          ]
+        },
+        {
+          "id": "shell-ex",
+          "tag": "v0.4.25",
+          "date": "2026-12-07",
+          "publishedAt": "2026-12-07T10:22:31Z",
+          "pre": false,
+          "url": "https://github.com/xzcode/ex-shell/releases/tag/v0.4.25",
+          "files": [
+            [
+              "EX-Shell_0.4.25_aarch64.dmg",
+              10391916,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-shell/releases/download/v0.4.25/EX-Shell_0.4.25_aarch64.dmg"
+            ],
+            [
+              "EX-Shell_0.4.25_amd64.deb",
+              9496278,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-shell/releases/download/v0.4.25/EX-Shell_0.4.25_amd64.deb"
+            ],
+            [
+              "EX-Shell_0.4.25_x64-setup.exe",
+              8527970,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-shell/releases/download/v0.4.25/EX-Shell_0.4.25_x64-setup.exe"
+            ]
+          ]
+        },
+        {
+          "id": "shell-ex",
+          "tag": "v0.4.24",
+          "date": "2026-12-03",
+          "publishedAt": "2026-12-03T10:40:50Z",
+          "pre": false,
+          "url": "https://github.com/xzcode/ex-shell/releases/tag/v0.4.24",
+          "files": [
+            [
+              "EX-Shell_0.4.24_aarch64.dmg",
+              10390818,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-shell/releases/download/v0.4.24/EX-Shell_0.4.24_aarch64.dmg"
+            ],
+            [
+              "EX-Shell_0.4.24_amd64.deb",
+              9494604,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-shell/releases/download/v0.4.24/EX-Shell_0.4.24_amd64.deb"
+            ],
+            [
+              "EX-Shell_0.4.24_x64-setup.exe",
+              8526436,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-shell/releases/download/v0.4.24/EX-Shell_0.4.24_x64-setup.exe"
+            ]
+          ]
+        },
         {
           "id": "shell-ex",
           "tag": "v0.4.23",
@@ -724,9 +848,99 @@
     },
     "db-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-03",
-      "stableTag": "v1.2.3",
+      "checkedAt": "2026-12-15",
+      "stableTag": "v1.2.5",
       "releases": [
+        {
+          "id": "db-ex",
+          "tag": "v1.2.5",
+          "date": "2026-12-05",
+          "publishedAt": "2026-12-05T03:59:32Z",
+          "pre": false,
+          "url": "https://github.com/xzcode/ex-db/releases/tag/v1.2.5",
+          "files": [
+            [
+              "EX-DB-1.2.5-linux-amd64.deb",
+              130708048,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-db/releases/download/v1.2.5/EX-DB-1.2.5-linux-amd64.deb"
+            ],
+            [
+              "EX-DB-1.2.5-linux-x86_64.AppImage",
+              166253020,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-db/releases/download/v1.2.5/EX-DB-1.2.5-linux-x86_64.AppImage"
+            ],
+            [
+              "EX-DB-1.2.5-mac-arm64.dmg",
+              162843336,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-db/releases/download/v1.2.5/EX-DB-1.2.5-mac-arm64.dmg"
+            ],
+            [
+              "EX-DB-1.2.5-mac-arm64.zip",
+              156708468,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-db/releases/download/v1.2.5/EX-DB-1.2.5-mac-arm64.zip"
+            ],
+            [
+              "EX-DB-1.2.5-win-x64.exe",
+              150020308,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-db/releases/download/v1.2.5/EX-DB-1.2.5-win-x64.exe"
+            ]
+          ]
+        },
+        {
+          "id": "db-ex",
+          "tag": "v1.2.4",
+          "date": "2026-12-04",
+          "publishedAt": "2026-12-04T02:08:07Z",
+          "pre": false,
+          "url": "https://github.com/xzcode/ex-db/releases/tag/v1.2.4",
+          "files": [
+            [
+              "EX-DB-1.2.4-linux-amd64.deb",
+              130702316,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-db/releases/download/v1.2.4/EX-DB-1.2.4-linux-amd64.deb"
+            ],
+            [
+              "EX-DB-1.2.4-linux-x86_64.AppImage",
+              166244771,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-db/releases/download/v1.2.4/EX-DB-1.2.4-linux-x86_64.AppImage"
+            ],
+            [
+              "EX-DB-1.2.4-mac-arm64.dmg",
+              162847506,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-db/releases/download/v1.2.4/EX-DB-1.2.4-mac-arm64.dmg"
+            ],
+            [
+              "EX-DB-1.2.4-mac-arm64.zip",
+              156701859,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-db/releases/download/v1.2.4/EX-DB-1.2.4-mac-arm64.zip"
+            ],
+            [
+              "EX-DB-1.2.4-win-x64.exe",
+              150014015,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-db/releases/download/v1.2.4/EX-DB-1.2.4-win-x64.exe"
+            ]
+          ]
+        },
         {
           "id": "db-ex",
           "tag": "v1.2.3",
@@ -1561,15 +1775,144 @@
     },
     "toolbox-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-15",
       "stableTag": null,
-      "releases": []
+      "releases": [
+        {
+          "id": "toolbox-ex",
+          "tag": "v0.9.3",
+          "date": "2026-12-14",
+          "publishedAt": "2026-12-14T06:04:39Z",
+          "pre": true,
+          "url": "https://github.com/xzcode/ex-toolbox/releases/tag/v0.9.3",
+          "files": [
+            [
+              "EX.Toolbox_0.9.3_aarch64.dmg",
+              11145906,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-toolbox/releases/download/v0.9.3/EX.Toolbox_0.9.3_aarch64.dmg"
+            ],
+            [
+              "EX.Toolbox_0.9.3_amd64.deb",
+              7420864,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-toolbox/releases/download/v0.9.3/EX.Toolbox_0.9.3_amd64.deb"
+            ],
+            [
+              "EX.Toolbox_0.9.3_x64-setup.exe",
+              5783508,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-toolbox/releases/download/v0.9.3/EX.Toolbox_0.9.3_x64-setup.exe"
+            ]
+          ]
+        },
+        {
+          "id": "toolbox-ex",
+          "tag": "v0.9.2",
+          "date": "2026-12-07",
+          "publishedAt": "2026-12-07T02:11:09Z",
+          "pre": true,
+          "url": "https://github.com/xzcode/ex-toolbox/releases/tag/v0.9.2",
+          "files": [
+            [
+              "EX.Toolbox_0.9.2_aarch64.dmg",
+              8286341,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-toolbox/releases/download/v0.9.2/EX.Toolbox_0.9.2_aarch64.dmg"
+            ],
+            [
+              "EX.Toolbox_0.9.2_amd64.deb",
+              7421146,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-toolbox/releases/download/v0.9.2/EX.Toolbox_0.9.2_amd64.deb"
+            ],
+            [
+              "EX.Toolbox_0.9.2_x64-setup.exe",
+              5786817,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-toolbox/releases/download/v0.9.2/EX.Toolbox_0.9.2_x64-setup.exe"
+            ]
+          ]
+        }
+      ]
     },
     "diff-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-15",
       "stableTag": null,
       "releases": [
+        {
+          "id": "diff-ex",
+          "tag": "v0.1.1-preview.3",
+          "date": "2026-12-07",
+          "publishedAt": "2026-12-07T02:32:39Z",
+          "pre": true,
+          "url": "https://github.com/xzcode/ex-diff/releases/tag/v0.1.1-preview.3",
+          "files": [
+            [
+              "diff-ex-cli-macos-universal.zip",
+              7637709,
+              "macOS",
+              "Universal",
+              "https://github.com/xzcode/ex-diff/releases/download/v0.1.1-preview.3/diff-ex-cli-macos-universal.zip"
+            ],
+            [
+              "diff-ex-cli-windows-x64.zip",
+              4174122,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-diff/releases/download/v0.1.1-preview.3/diff-ex-cli-windows-x64.zip"
+            ],
+            [
+              "EX-Diff-macos-universal.zip",
+              29763019,
+              "macOS",
+              "Universal",
+              "https://github.com/xzcode/ex-diff/releases/download/v0.1.1-preview.3/EX-Diff-macos-universal.zip"
+            ],
+            [
+              "EX.Diff_0.1.1_amd64.AppImage",
+              93903352,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-diff/releases/download/v0.1.1-preview.3/EX.Diff_0.1.1_amd64.AppImage"
+            ],
+            [
+              "EX.Diff_0.1.1_amd64.deb",
+              16537918,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-diff/releases/download/v0.1.1-preview.3/EX.Diff_0.1.1_amd64.deb"
+            ],
+            [
+              "EX.Diff_0.1.1_universal.dmg",
+              30544446,
+              "macOS",
+              "Universal",
+              "https://github.com/xzcode/ex-diff/releases/download/v0.1.1-preview.3/EX.Diff_0.1.1_universal.dmg"
+            ],
+            [
+              "EX.Diff_0.1.1_x64-setup.exe",
+              12391764,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-diff/releases/download/v0.1.1-preview.3/EX.Diff_0.1.1_x64-setup.exe"
+            ],
+            [
+              "EX.Diff_0.1.1_x64_en-US.msi",
+              16175104,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-diff/releases/download/v0.1.1-preview.3/EX.Diff_0.1.1_x64_en-US.msi"
+            ]
+          ]
+        },
         {
           "id": "diff-ex",
           "tag": "v0.1.1-preview.2",
@@ -1706,9 +2049,18 @@
     },
     "cdc-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-15",
       "stableTag": null,
       "releases": [
+        {
+          "id": "cdc-ex",
+          "tag": "v0.1.0-rc.4",
+          "date": "2026-12-07",
+          "publishedAt": "2026-12-07T02:12:18Z",
+          "pre": true,
+          "url": "https://github.com/xzcode/ex-cdc/releases/tag/v0.1.0-rc.4",
+          "files": []
+        },
         {
           "id": "cdc-ex",
           "tag": "v0.1.0-rc.3",
@@ -1740,9 +2092,85 @@
     },
     "office-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-15",
       "stableTag": null,
       "releases": [
+        {
+          "id": "office-ex",
+          "tag": "v0.1.0-dev.8",
+          "date": "2026-12-07",
+          "publishedAt": "2026-12-07T02:09:49Z",
+          "pre": true,
+          "url": "https://github.com/xzcode/ex-office/releases/tag/v0.1.0-dev.8",
+          "files": [
+            [
+              "EX-Office-0.1.0-dev.8-darwin-arm64.dmg",
+              644814293,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-office/releases/download/v0.1.0-dev.8/EX-Office-0.1.0-dev.8-darwin-arm64.dmg"
+            ],
+            [
+              "EX-Office-0.1.0-dev.8-darwin-arm64.zip",
+              591351111,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-office/releases/download/v0.1.0-dev.8/EX-Office-0.1.0-dev.8-darwin-arm64.zip"
+            ],
+            [
+              "EX-Office-0.1.0-dev.8-linux-x64.deb",
+              116428984,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-office/releases/download/v0.1.0-dev.8/EX-Office-0.1.0-dev.8-linux-x64.deb"
+            ],
+            [
+              "EX-Office-0.1.0-dev.8-win32-x64-setup.exe",
+              363210539,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-office/releases/download/v0.1.0-dev.8/EX-Office-0.1.0-dev.8-win32-x64-setup.exe"
+            ]
+          ]
+        },
+        {
+          "id": "office-ex",
+          "tag": "v0.1.0-dev.7",
+          "date": "2026-12-04",
+          "publishedAt": "2026-12-04T03:27:59Z",
+          "pre": true,
+          "url": "https://github.com/xzcode/ex-office/releases/tag/v0.1.0-dev.7",
+          "files": [
+            [
+              "Office-EX-0.1.0-dev.7-darwin-arm64.dmg",
+              648868912,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-office/releases/download/v0.1.0-dev.7/Office-EX-0.1.0-dev.7-darwin-arm64.dmg"
+            ],
+            [
+              "Office-EX-0.1.0-dev.7-darwin-arm64.zip",
+              594118825,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-office/releases/download/v0.1.0-dev.7/Office-EX-0.1.0-dev.7-darwin-arm64.zip"
+            ],
+            [
+              "Office-EX-0.1.0-dev.7-linux-x64.deb",
+              116744152,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-office/releases/download/v0.1.0-dev.7/Office-EX-0.1.0-dev.7-linux-x64.deb"
+            ],
+            [
+              "Office-EX-0.1.0-dev.7-win32-x64-setup.exe",
+              363425958,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-office/releases/download/v0.1.0-dev.7/Office-EX-0.1.0-dev.7-win32-x64-setup.exe"
+            ]
+          ]
+        },
         {
           "id": "office-ex",
           "tag": "v0.1.0-dev.6",
@@ -1975,7 +2403,7 @@
     },
     "mail-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-15",
       "stableTag": null,
       "releases": [
         {
@@ -2023,9 +2451,85 @@
     },
     "remote-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-15",
       "stableTag": null,
       "releases": [
+        {
+          "id": "remote-ex",
+          "tag": "v0.1.0-alpha.5",
+          "date": "2026-12-08",
+          "publishedAt": "2026-12-08T02:40:13Z",
+          "pre": true,
+          "url": "https://github.com/xzcode/ex-remote/releases/tag/v0.1.0-alpha.5",
+          "files": [
+            [
+              "EX-Remote-v0.1.0-alpha.5-Linux-x64.deb",
+              27929246,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-remote/releases/download/v0.1.0-alpha.5/EX-Remote-v0.1.0-alpha.5-Linux-x64.deb"
+            ],
+            [
+              "EX-Remote-v0.1.0-alpha.5-macOS-arm64.dmg",
+              22156009,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-remote/releases/download/v0.1.0-alpha.5/EX-Remote-v0.1.0-alpha.5-macOS-arm64.dmg"
+            ],
+            [
+              "EX-Remote-v0.1.0-alpha.5-Windows-x64-Setup.exe",
+              9021403,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-remote/releases/download/v0.1.0-alpha.5/EX-Remote-v0.1.0-alpha.5-Windows-x64-Setup.exe"
+            ],
+            [
+              "EX-Remote-v0.1.0-alpha.5-Windows-x64.zip",
+              17946480,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-remote/releases/download/v0.1.0-alpha.5/EX-Remote-v0.1.0-alpha.5-Windows-x64.zip"
+            ]
+          ]
+        },
+        {
+          "id": "remote-ex",
+          "tag": "v0.1.0-alpha.4",
+          "date": "2026-12-04",
+          "publishedAt": "2026-12-04T06:10:14Z",
+          "pre": true,
+          "url": "https://github.com/xzcode/ex-remote/releases/tag/v0.1.0-alpha.4",
+          "files": [
+            [
+              "EX-Remote-v0.1.0-alpha.4-Linux-x64.deb",
+              27485376,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-remote/releases/download/v0.1.0-alpha.4/EX-Remote-v0.1.0-alpha.4-Linux-x64.deb"
+            ],
+            [
+              "EX-Remote-v0.1.0-alpha.4-macOS-arm64.dmg",
+              21164687,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-remote/releases/download/v0.1.0-alpha.4/EX-Remote-v0.1.0-alpha.4-macOS-arm64.dmg"
+            ],
+            [
+              "EX-Remote-v0.1.0-alpha.4-Windows-x64-Setup.exe",
+              8831714,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-remote/releases/download/v0.1.0-alpha.4/EX-Remote-v0.1.0-alpha.4-Windows-x64-Setup.exe"
+            ],
+            [
+              "EX-Remote-v0.1.0-alpha.4-Windows-x64.zip",
+              17763328,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-remote/releases/download/v0.1.0-alpha.4/EX-Remote-v0.1.0-alpha.4-Windows-x64.zip"
+            ]
+          ]
+        },
         {
           "id": "remote-ex",
           "tag": "v0.1.0-alpha.3",
@@ -2123,33 +2627,224 @@
     },
     "network-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-15",
       "stableTag": null,
       "releases": []
     },
     "battle-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-15",
       "stableTag": null,
       "releases": []
     },
     "design-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-15",
       "stableTag": null,
       "releases": []
     },
     "execvori-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-15",
       "stableTag": null,
-      "releases": []
+      "releases": [
+        {
+          "id": "execvori-ex",
+          "tag": "v0.17.0-preview.3",
+          "date": "2026-12-11",
+          "publishedAt": "2026-12-11T17:03:12Z",
+          "pre": true,
+          "url": "https://github.com/xzcode/ex-pilot/releases/tag/v0.17.0-preview.3",
+          "files": [
+            [
+              "EX-Pilot-0.17.0-linux-x64.deb",
+              102651024,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-pilot/releases/download/v0.17.0-preview.3/EX-Pilot-0.17.0-linux-x64.deb"
+            ],
+            [
+              "EX-Pilot-0.17.0-macos-arm64.dmg",
+              102894232,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-pilot/releases/download/v0.17.0-preview.3/EX-Pilot-0.17.0-macos-arm64.dmg"
+            ],
+            [
+              "EX-Pilot-0.17.0-macos-x64.dmg",
+              104730835,
+              "macOS",
+              "Intel x64",
+              "https://github.com/xzcode/ex-pilot/releases/download/v0.17.0-preview.3/EX-Pilot-0.17.0-macos-x64.dmg"
+            ],
+            [
+              "EX-Pilot-0.17.0-windows-x64.exe",
+              94219926,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-pilot/releases/download/v0.17.0-preview.3/EX-Pilot-0.17.0-windows-x64.exe"
+            ]
+          ]
+        },
+        {
+          "id": "execvori-ex",
+          "tag": "v0.17.0-preview.2",
+          "date": "2026-12-10",
+          "publishedAt": "2026-12-10T10:47:43Z",
+          "pre": true,
+          "url": "https://github.com/xzcode/ex-pilot/releases/tag/v0.17.0-preview.2",
+          "files": [
+            [
+              "EX-Pilot-0.17.0-linux-x64.deb",
+              102648110,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-pilot/releases/download/v0.17.0-preview.2/EX-Pilot-0.17.0-linux-x64.deb"
+            ],
+            [
+              "EX-Pilot-0.17.0-macos-arm64.dmg",
+              102893340,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-pilot/releases/download/v0.17.0-preview.2/EX-Pilot-0.17.0-macos-arm64.dmg"
+            ],
+            [
+              "EX-Pilot-0.17.0-macos-x64.dmg",
+              105003654,
+              "macOS",
+              "Intel x64",
+              "https://github.com/xzcode/ex-pilot/releases/download/v0.17.0-preview.2/EX-Pilot-0.17.0-macos-x64.dmg"
+            ],
+            [
+              "EX-Pilot-0.17.0-windows-x64.exe",
+              94219982,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-pilot/releases/download/v0.17.0-preview.2/EX-Pilot-0.17.0-windows-x64.exe"
+            ]
+          ]
+        },
+        {
+          "id": "execvori-ex",
+          "tag": "v0.17.0-preview.1",
+          "date": "2026-12-07",
+          "publishedAt": "2026-12-07T02:09:57Z",
+          "pre": true,
+          "url": "https://github.com/xzcode/ex-pilot/releases/tag/v0.17.0-preview.1",
+          "files": [
+            [
+              "EX-Pilot-0.17.0-linux-x64.deb",
+              101542696,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-pilot/releases/download/v0.17.0-preview.1/EX-Pilot-0.17.0-linux-x64.deb"
+            ],
+            [
+              "EX-Pilot-0.17.0-macos-arm64.dmg",
+              102053307,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-pilot/releases/download/v0.17.0-preview.1/EX-Pilot-0.17.0-macos-arm64.dmg"
+            ],
+            [
+              "EX-Pilot-0.17.0-macos-x64.dmg",
+              103805575,
+              "macOS",
+              "Intel x64",
+              "https://github.com/xzcode/ex-pilot/releases/download/v0.17.0-preview.1/EX-Pilot-0.17.0-macos-x64.dmg"
+            ],
+            [
+              "EX-Pilot-0.17.0-windows-x64.exe",
+              93447413,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-pilot/releases/download/v0.17.0-preview.1/EX-Pilot-0.17.0-windows-x64.exe"
+            ]
+          ]
+        }
+      ]
     },
     "ex-vision": {
       "status": "checked",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-15",
       "stableTag": null,
-      "releases": []
+      "releases": [
+        {
+          "id": "ex-vision",
+          "tag": "v0.9.0",
+          "date": "2026-12-04",
+          "publishedAt": "2026-12-04T00:37:54Z",
+          "pre": true,
+          "url": "https://github.com/xzcode/ex-vision/releases/tag/v0.9.0",
+          "files": [
+            [
+              "EX-Vision-0.9.0-android-debug.apk",
+              125063,
+              "Android",
+              "Unspecified",
+              "https://github.com/xzcode/ex-vision/releases/download/v0.9.0/EX-Vision-0.9.0-android-debug.apk"
+            ],
+            [
+              "EX-Vision-0.9.0-linux-x64.AppImage",
+              80947704,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-vision/releases/download/v0.9.0/EX-Vision-0.9.0-linux-x64.AppImage"
+            ],
+            [
+              "EX-Vision-0.9.0-linux-x64.deb",
+              2504008,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-vision/releases/download/v0.9.0/EX-Vision-0.9.0-linux-x64.deb"
+            ],
+            [
+              "EX-Vision-0.9.0-linux-x64.rpm",
+              2509598,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-vision/releases/download/v0.9.0/EX-Vision-0.9.0-linux-x64.rpm"
+            ],
+            [
+              "EX-Vision-0.9.0-macos-arm64.dmg",
+              4014927,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-vision/releases/download/v0.9.0/EX-Vision-0.9.0-macos-arm64.dmg"
+            ],
+            [
+              "EX-Vision-0.9.0-windows-x64-setup.exe",
+              2049803,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-vision/releases/download/v0.9.0/EX-Vision-0.9.0-windows-x64-setup.exe"
+            ],
+            [
+              "EX-Vision-0.9.0-windows-x64.msi",
+              3035136,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-vision/releases/download/v0.9.0/EX-Vision-0.9.0-windows-x64.msi"
+            ]
+          ]
+        }
+      ]
+    },
+    "ex-commander": {
+      "status": "checked",
+      "checkedAt": "2026-12-15",
+      "stableTag": "v0.1.0",
+      "releases": [
+        {
+          "id": "ex-commander",
+          "tag": "v0.1.0",
+          "date": "2026-12-14",
+          "publishedAt": "2026-12-14T08:16:28Z",
+          "pre": false,
+          "url": "https://github.com/xzcode/ex-commander/releases/tag/v0.1.0",
+          "files": []
+        }
+      ]
     }
   }
 }

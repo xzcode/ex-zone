@@ -31,7 +31,7 @@ for (const [name, uri] of Object.entries(assets)) {
 for (const p of extra) {
   assert(/^[a-z0-9-]+$/.test(p.id));
   assert(['productivity','developer','operations'].includes(p.cat));
-  assert.equal(p.asset.path,p.id==='ex-vision'?'public/brand/v2.1/ex-vision.png':'assets/ex-brand/products/'+p.id+'.png');
+  assert.equal(p.asset.path,p.id==='ex-vision'?'public/brand/v2.1/ex-vision.png':p.id==='ex-commander'?'public/brand/v2.7/ex-commander.png':'assets/ex-brand/products/'+p.id+'.png');
   const png=await readFile(resolve(root,p.asset.path));
   assert.equal(sha(png),p.asset.sha256,p.id+' brand source checksum mismatch');
   await save('public/ui/assets/'+p.id+'.png',png);
@@ -77,6 +77,12 @@ assert.equal(remoteV26.product,'ex-remote');
 assert.deepEqual(Object.keys(remoteV26.files).sort(),['ex-remote.png','ex-remote.webp']);
 for(const [name,digest] of Object.entries(remoteV26.files)){
  assert.equal(sha(await readFile(resolve(root,'public/brand/v2.6',name))),digest,'EX Remote V2.6 checksum '+name);
+}
+const commanderV27=JSON.parse(await read('public/brand/v2.7/manifest.json'));
+assert.equal(commanderV27.product,'ex-commander');
+assert.deepEqual(Object.keys(commanderV27.files).sort(),['ex-commander.png','ex-commander.webp']);
+for(const [name,digest] of Object.entries(commanderV27.files)){
+ assert.equal(sha(await readFile(resolve(root,'public/brand/v2.7',name))),digest,'EX Commander V2.7 checksum '+name);
 }
 await save('public/ui/style.css', css+'\n'+await read('scripts/ui-v2.css')+'\n'+await read('scripts/ui-bright.css'));
 await save('public/ui/traditional.js', trad);
@@ -162,7 +168,7 @@ runtime = 'const repositoryMoves='+JSON.stringify(REPOSITORY_MOVES)+';\nconst re
 // N2: use the confirmed current library repository.
 runtime=runtime.replaceAll("GH+'network-core-ex'","GH+repositorySlug('network-core-ex')");
 // UI V2 uses reviewed web exports; stable product keys remain unchanged.
-runtime=replace(runtime,"const asset=n=>'/ui/assets/'+n;","const asset=n=>{const k=n.replace(/\\.png$/,'');if(k==='ex-dark'||k==='ex-light')return '/brand/v2.2/ex-master-tile.webp';if(k==='ex-zone')return '/brand/v2.2/ex-zone-social.png';if(k==='favicon-32')return '/brand/v2.2/icon-32.png';const mapped=repositorySlug(k);if(mapped==='ex-diff')return '/brand/v2.4/ex-diff.webp';if(mapped==='ex-remote')return '/brand/v2.6/ex-remote.webp';return brandProductIds.includes(mapped)?'/brand/v2.1/'+mapped+'.webp':'/ui/assets/'+n;};");
+runtime=replace(runtime,"const asset=n=>'/ui/assets/'+n;","const asset=n=>{const k=n.replace(/\\.png$/,'');if(k==='ex-dark'||k==='ex-light')return '/brand/v2.2/ex-master-tile.webp';if(k==='ex-zone')return '/brand/v2.2/ex-zone-social.png';if(k==='favicon-32')return '/brand/v2.2/icon-32.png';const mapped=repositorySlug(k);if(mapped==='ex-diff')return '/brand/v2.4/ex-diff.webp';if(mapped==='ex-remote')return '/brand/v2.6/ex-remote.webp';if(mapped==='ex-commander')return '/brand/v2.7/ex-commander.webp';return brandProductIds.includes(mapped)?'/brand/v2.1/'+mapped+'.webp':'/ui/assets/'+n;};");
 runtime='const brandProductIds='+JSON.stringify(Object.keys(brandV2.files).filter(n=>n.endsWith('.webp')&&n!=='ex-master.webp').map(n=>n.slice(0,-5)))+';\n'+runtime;
 runtime=runtime.replaceAll('DESIGN PREVIEW · BRAND V1.0','EX SERIES · BRAND V2.1').replaceAll('设计预览 · 品牌 V1.0','EX 系列 · 品牌 V2.1').replaceAll('EX Series V1.0 identity system','EX Series identity system').replaceAll('EX 系列 V1.0 品牌规范','EX 系列品牌规范');
 runtime=replace(runtime,'const views={home,products:catalog,','const views={home:homeV2,products:catalog,');

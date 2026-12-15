@@ -265,5 +265,17 @@
       "displayApproved": true,
       "displayLocale": "en"
     }
+  },
+  "ex-commander": {
+    "name": "EX Commander",
+    "license": {
+      "code": "apache-2.0",
+      "en": "Apache License 2.0",
+      "zh": "Apache 2.0 许可证",
+      "ref": "41cb5c58964b9bbac4b0ddce28573b8b2dbb33e6",
+      "path": "LICENSE",
+      "url": "https://github.com/xzcode/ex-commander/blob/41cb5c58964b9bbac4b0ddce28573b8b2dbb33e6/LICENSE",
+      "checkedAt": "2026-12-15"
+    }
   }
 }

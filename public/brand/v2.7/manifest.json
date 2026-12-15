@@ -1,0 +1,12 @@
+{
+  "revision": "2.7",
+  "product": "ex-commander",
+  "archive_repository": "xzcode/ex-brand",
+  "archive_commit": "0e1abb90ce64fa624885b313fb6d45697d535e47",
+  "archive_directory": "design/v2.0/products/ex-commander/v2.7/web",
+  "source_sha256": "4148d5ab713098a65889dde87d5fa9ca8e483e185b2e0ab3d9eefc1202e0d63e",
+  "files": {
+    "ex-commander.png": "01443952f548cdf07f2e4349bb1ce7ce7282d14de084a8138fae468182d2d821",
+    "ex-commander.webp": "48283321651c6bc814ae716cc82b0ee9562f92ed3efb41fd5311854265e292f9"
+  }
+}

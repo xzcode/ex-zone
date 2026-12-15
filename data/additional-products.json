@@ -46,5 +46,21 @@
       "commit": "6f3bbad3954cfc1274f5ac234d3719d823563453",
       "source": "design/v2.0/REFERENCE_LOCK.json"
     }
+  },
+  {
+    "id": "ex-commander",
+    "name": "EX Commander",
+    "cat": "operations",
+    "en": "Self-hosted remote server & MCP management",
+    "zh": "自托管远程服务器与 MCP 管理",
+    "long": "Self-hosted multi-host computer administration for authorized devices. Manage SSH/SFTP and native agent connections, terminals, files, process and search tools, scoped permissions, and remote operations through the web console or MCP. Review the source, deployment instructions and security guidance; prebuilt clients are available only when verified release assets exist.",
+    "longzh": "面向已授权设备的自托管多主机管理平台，支持 SSH/SFTP 与原生 Agent 连接、终端、文件、进程及搜索工具、细粒度权限，以及通过 Web 控制台或 MCP 进行远程操作。请参阅源码、部署与安全文档；预构建客户端以实际发布资源为准。",
+    "asset": {
+      "path": "public/brand/v2.7/ex-commander.png",
+      "sha256": "01443952f548cdf07f2e4349bb1ce7ce7282d14de084a8138fae468182d2d821",
+      "repository": "xzcode/ex-brand",
+      "commit": "0e1abb90ce64fa624885b313fb6d45697d535e47",
+      "source": "design/v2.0/products/ex-commander/v2.7/web/ex-commander.png"
+    }
   }
 ]
