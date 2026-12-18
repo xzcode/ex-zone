@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-18",
   "products": {
     "shell-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-18",
       "stableTag": "v0.4.28",
       "releases": [
         {
@@ -848,7 +848,7 @@
     },
     "db-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-18",
       "stableTag": "v1.2.5",
       "releases": [
         {
@@ -1775,9 +1775,40 @@
     },
     "toolbox-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-18",
       "stableTag": null,
       "releases": [
+        {
+          "id": "toolbox-ex",
+          "tag": "v0.9.5",
+          "date": "2026-12-18",
+          "publishedAt": "2026-12-18T10:16:43Z",
+          "pre": true,
+          "url": "https://github.com/xzcode/ex-toolbox/releases/tag/v0.9.5",
+          "files": [
+            [
+              "EX.Toolbox_0.9.5_aarch64.dmg",
+              11146887,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-toolbox/releases/download/v0.9.5/EX.Toolbox_0.9.5_aarch64.dmg"
+            ],
+            [
+              "EX.Toolbox_0.9.5_amd64.deb",
+              7422958,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-toolbox/releases/download/v0.9.5/EX.Toolbox_0.9.5_amd64.deb"
+            ],
+            [
+              "EX.Toolbox_0.9.5_x64-setup.exe",
+              5786722,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-toolbox/releases/download/v0.9.5/EX.Toolbox_0.9.5_x64-setup.exe"
+            ]
+          ]
+        },
         {
           "id": "toolbox-ex",
           "tag": "v0.9.3",
@@ -1844,7 +1875,7 @@
     },
     "diff-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-18",
       "stableTag": null,
       "releases": [
         {
@@ -2049,7 +2080,7 @@
     },
     "cdc-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-18",
       "stableTag": null,
       "releases": [
         {
@@ -2092,7 +2123,7 @@
     },
     "office-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-18",
       "stableTag": null,
       "releases": [
         {
@@ -2403,7 +2434,7 @@
     },
     "mail-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-18",
       "stableTag": null,
       "releases": [
         {
@@ -2451,7 +2482,7 @@
     },
     "remote-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-18",
       "stableTag": null,
       "releases": [
         {
@@ -2627,25 +2658,25 @@
     },
     "network-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-18",
       "stableTag": null,
       "releases": []
     },
     "battle-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-18",
       "stableTag": null,
       "releases": []
     },
     "design-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-18",
       "stableTag": null,
       "releases": []
     },
     "execvori-ex": {
       "status": "checked",
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-18",
       "stableTag": null,
       "releases": [
         {
@@ -2766,7 +2797,7 @@
     },
     "ex-vision": {
       "status": "checked",
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-18",
       "stableTag": null,
       "releases": [
         {
@@ -2832,7 +2863,7 @@
     },
     "ex-commander": {
       "status": "checked",
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-18",
       "stableTag": "v0.1.0",
       "releases": [
         {
