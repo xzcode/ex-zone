@@ -849,8 +849,53 @@
     "db-ex": {
       "status": "checked",
       "checkedAt": "2026-12-18",
-      "stableTag": "v1.2.5",
+      "stableTag": "v1.2.6",
       "releases": [
+        {
+          "id": "db-ex",
+          "tag": "v1.2.6",
+          "date": "2026-12-18",
+          "publishedAt": "2026-12-18T11:15:18Z",
+          "pre": false,
+          "url": "https://github.com/xzcode/ex-db/releases/tag/v1.2.6",
+          "files": [
+            [
+              "EX-DB-1.2.6-linux-amd64.deb",
+              137271076,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-db/releases/download/v1.2.6/EX-DB-1.2.6-linux-amd64.deb"
+            ],
+            [
+              "EX-DB-1.2.6-linux-x86_64.AppImage",
+              178946162,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-db/releases/download/v1.2.6/EX-DB-1.2.6-linux-x86_64.AppImage"
+            ],
+            [
+              "EX-DB-1.2.6-mac-arm64.dmg",
+              174996202,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-db/releases/download/v1.2.6/EX-DB-1.2.6-mac-arm64.dmg"
+            ],
+            [
+              "EX-DB-1.2.6-mac-arm64.zip",
+              168495649,
+              "macOS",
+              "Apple Silicon",
+              "https://github.com/xzcode/ex-db/releases/download/v1.2.6/EX-DB-1.2.6-mac-arm64.zip"
+            ],
+            [
+              "EX-DB-1.2.6-win-x64.exe",
+              157500720,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-db/releases/download/v1.2.6/EX-DB-1.2.6-win-x64.exe"
+            ]
+          ]
+        },
         {
           "id": "db-ex",
           "tag": "v1.2.5",
@@ -1878,6 +1923,72 @@
       "checkedAt": "2026-12-18",
       "stableTag": null,
       "releases": [
+        {
+          "id": "diff-ex",
+          "tag": "v0.1.2-preview.1",
+          "date": "2026-12-18",
+          "publishedAt": "2026-12-18T10:49:58Z",
+          "pre": true,
+          "url": "https://github.com/xzcode/ex-diff/releases/tag/v0.1.2-preview.1",
+          "files": [
+            [
+              "diff-ex-cli-macos-universal.zip",
+              7650319,
+              "macOS",
+              "Universal",
+              "https://github.com/xzcode/ex-diff/releases/download/v0.1.2-preview.1/diff-ex-cli-macos-universal.zip"
+            ],
+            [
+              "diff-ex-cli-windows-x64.zip",
+              4178544,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-diff/releases/download/v0.1.2-preview.1/diff-ex-cli-windows-x64.zip"
+            ],
+            [
+              "EX-Diff-macos-universal.zip",
+              29791589,
+              "macOS",
+              "Universal",
+              "https://github.com/xzcode/ex-diff/releases/download/v0.1.2-preview.1/EX-Diff-macos-universal.zip"
+            ],
+            [
+              "EX.Diff_0.1.2_amd64.AppImage",
+              93927928,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-diff/releases/download/v0.1.2-preview.1/EX.Diff_0.1.2_amd64.AppImage"
+            ],
+            [
+              "EX.Diff_0.1.2_amd64.deb",
+              16555680,
+              "Linux",
+              "x64",
+              "https://github.com/xzcode/ex-diff/releases/download/v0.1.2-preview.1/EX.Diff_0.1.2_amd64.deb"
+            ],
+            [
+              "EX.Diff_0.1.2_universal.dmg",
+              30574858,
+              "macOS",
+              "Universal",
+              "https://github.com/xzcode/ex-diff/releases/download/v0.1.2-preview.1/EX.Diff_0.1.2_universal.dmg"
+            ],
+            [
+              "EX.Diff_0.1.2_x64-setup.exe",
+              12403766,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-diff/releases/download/v0.1.2-preview.1/EX.Diff_0.1.2_x64-setup.exe"
+            ],
+            [
+              "EX.Diff_0.1.2_x64_en-US.msi",
+              16191488,
+              "Windows",
+              "x64",
+              "https://github.com/xzcode/ex-diff/releases/download/v0.1.2-preview.1/EX.Diff_0.1.2_x64_en-US.msi"
+            ]
+          ]
+        },
         {
           "id": "diff-ex",
           "tag": "v0.1.1-preview.3",
